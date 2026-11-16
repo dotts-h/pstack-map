@@ -35,11 +35,6 @@
    "inputs": [
     {
      "kind": "skill",
-     "name": "how",
-     "line": 23
-    },
-    {
-     "kind": "skill",
      "name": "why",
      "line": 23
     },
@@ -557,73 +552,17 @@
    "steps": [
     {
      "n": 1,
-     "caption": "Assess complexity",
+     "caption": "Explain",
      "line": 13
     },
     {
      "n": 2,
-     "caption": "Explore (complex only)",
-     "line": 22
-    },
-    {
-     "n": 3,
-     "caption": "Synthesize (complex only)",
-     "line": 26
-    },
-    {
-     "n": 4,
      "caption": "Present",
-     "line": 30
+     "line": 19
     }
    ],
-   "inputs": [
-    {
-     "kind": "rule",
-     "name": "pstack-models.mdc",
-     "line": 11
-    },
-    {
-     "kind": "skill",
-     "name": "poteto-mode",
-     "line": 11
-    },
-    {
-     "kind": "file",
-     "name": "references/explainer-prompt.md",
-     "line": 17
-    },
-    {
-     "kind": "file",
-     "name": "references/explorer-prompt.md",
-     "line": 24
-    }
-   ],
-   "branches": [
-    {
-     "ask": 0,
-     "kind": "if",
-     "q": "Is the scope ambiguous?",
-     "yes": "state your interpretation and explore",
-     "no": "carry on",
-     "skip": [],
-     "line": 15,
-     "text": "If the scope is ambiguous, state your interpretation and explore. The user can redirect.",
-     "default": "no"
-    },
-    {
-     "ask": 1,
-     "kind": "only",
-     "q": "Is the task complex?",
-     "skip": [
-      1,
-      2
-     ],
-     "skipOn": "no",
-     "line": 22,
-     "text": "2. Explore (complex only)",
-     "default": "yes"
-    }
-   ]
+   "inputs": [],
+   "branches": []
   },
   "in-your-own-words": {
    "file": "skills/in-your-own-words/SKILL.md",
@@ -1053,114 +992,104 @@
     {
      "n": 1,
      "caption": "Principles",
-     "line": 39
+     "line": 38
     },
     {
      "n": 2,
      "caption": "Autonomy",
-     "line": 82
+     "line": 81
     },
     {
      "n": 3,
      "caption": "Subagents",
-     "line": 92
+     "line": 91
     },
     {
      "n": 4,
      "caption": "Writing the reply",
-     "line": 104
+     "line": 103
     },
     {
      "n": 5,
      "caption": "Comments",
-     "line": 118
+     "line": 117
     },
     {
      "n": 6,
      "caption": "Playbooks",
-     "line": 122
+     "line": 121
     }
    ],
    "inputs": [
     {
-     "kind": "skill",
-     "name": "how",
-     "line": 20
-    },
-    {
      "kind": "principle",
      "name": "principle-model-the-domain",
-     "line": 22
+     "line": 21
     },
     {
      "kind": "skill",
      "name": "architect",
-     "line": 23
+     "line": 22
     },
     {
      "kind": "skill",
      "name": "swarm",
-     "line": 24
+     "line": 23
     },
     {
      "kind": "skill",
      "name": "arena",
-     "line": 24
+     "line": 23
     },
     {
      "kind": "skill",
      "name": "interrogate",
-     "line": 25
+     "line": 24
     },
     {
      "kind": "skill",
      "name": "unslop",
-     "line": 27
+     "line": 26
     },
     {
      "kind": "skill",
      "name": "technical-writing",
-     "line": 28
+     "line": 27
     },
     {
      "kind": "skill",
      "name": "no-comments",
-     "line": 30
+     "line": 29
     },
     {
      "kind": "skill",
      "name": "benchmark-checklist",
-     "line": 32
+     "line": 31
     },
     {
      "kind": "file",
      "name": "references/bugbot-triage.md",
-     "line": 35
+     "line": 34
     },
     {
      "kind": "skill",
      "name": "show-me-your-work",
-     "line": 37
+     "line": 36
     },
     {
      "kind": "principle",
      "name": "principle-sequence-verifiable-units",
-     "line": 69
-    },
-    {
-     "kind": "skill",
-     "name": "why",
-     "line": 94
+     "line": 68
     },
     {
      "kind": "skill",
      "name": "reflect",
-     "line": 94
+     "line": 93
     },
     {
      "kind": "skill",
      "name": "figure-it-out",
-     "line": 126
+     "line": 125
     }
    ],
    "branches": []
@@ -1201,11 +1130,6 @@
     }
    ],
    "inputs": [
-    {
-     "kind": "skill",
-     "name": "why",
-     "line": 13
-    },
     {
      "kind": "skill",
      "name": "automate-me",
@@ -1314,7 +1238,13 @@
    "file": "skills/setup-pstack/SKILL.md",
    "stepSource": "no ordered steps in the file",
    "steps": [],
-   "inputs": [],
+   "inputs": [
+    {
+     "kind": "skill",
+     "name": "arena",
+     "line": 37
+    }
+   ],
    "branches": []
   },
   "sharpen": {
@@ -1847,89 +1777,10 @@
   },
   "why": {
    "file": "skills/why/SKILL.md",
-   "stepSource": "Phase/Step headings",
-   "steps": [
-    {
-     "n": 1,
-     "caption": "Understand the Target and the Question",
-     "line": 19
-    },
-    {
-     "n": 2,
-     "caption": "Establish the Code Anchor",
-     "line": 25
-    },
-    {
-     "n": 3,
-     "caption": "Spawn Parallel Investigators",
-     "line": 29
-    },
-    {
-     "n": 4,
-     "caption": "Synthesize",
-     "line": 77
-    },
-    {
-     "n": 5,
-     "caption": "Present",
-     "line": 86
-    }
-   ],
-   "inputs": [
-    {
-     "kind": "skill",
-     "name": "how",
-     "line": 9
-    },
-    {
-     "kind": "rule",
-     "name": "pstack-models.mdc",
-     "line": 11
-    },
-    {
-     "kind": "skill",
-     "name": "poteto-mode",
-     "line": 11
-    },
-    {
-     "kind": "file",
-     "name": "references/epistemics.md",
-     "line": 17
-    },
-    {
-     "kind": "file",
-     "name": "references/investigator-prompt.md",
-     "line": 51
-    },
-    {
-     "kind": "file",
-     "name": "references/source-playbook.md",
-     "line": 52
-    },
-    {
-     "kind": "file",
-     "name": "references/sources/incident-postmortem.md",
-     "line": 53
-    },
-    {
-     "kind": "file",
-     "name": "references/synthesizer-prompt.md",
-     "line": 84
-    }
-   ],
-   "branches": [
-    {
-     "ask": 0,
-     "kind": "if",
-     "q": "Is the target vague (\"why do we do it this way?\" with no clear referent)?",
-     "yes": "make your best guess from conversation context (open files, recent edits, cursor location,",
-     "no": "carry on",
-     "skip": [],
-     "line": 23,
-     "text": "If the target is vague (\"why do we do it this way?\" with no clear referent), make your best guess from conversation context (open files, recent edits, cursor location, what was just discussed). State your interpretation briefly so the user can redirect if you're off, then proceed.",
-     "default": "no"
-    }
-   ]
+   "stepSource": "no ordered steps in the file",
+   "steps": [],
+   "inputs": [],
+   "branches": []
   }
  },
  "playbooks": {
@@ -2109,7 +1960,7 @@
     {
      "line": 8,
      "text": "Binary-search the cause",
-     "skill": "how"
+     "skill": "why"
     },
     {
      "line": 9,
@@ -2178,8 +2029,8 @@
    "steps": [
     {
      "line": 5,
-     "text": "how over the affected subsystem",
-     "skill": "how"
+     "text": "Trace the affected subsystem",
+     "skill": null
     },
     {
      "line": 6,
@@ -2224,7 +2075,7 @@
     {
      "line": 7,
      "text": "Ground the workload and architecture before choosing the metric",
-     "skill": "how"
+     "skill": null
     },
     {
      "line": 8,
@@ -2268,8 +2119,8 @@
    "steps": [
     {
      "line": 7,
-     "text": "Route through the how skill",
-     "skill": "how"
+     "text": "Trace the code the question is about",
+     "skill": "why"
     },
     {
      "line": 8,
@@ -2278,8 +2129,8 @@
     },
     {
      "line": 9,
-     "text": "Produce the how-shaped output (Overview / Key Concepts / How…",
-     "skill": "how"
+     "text": "Produce the output (Overview / Key Concepts / How It Works /…",
+     "skill": null
     },
     {
      "line": 10,
@@ -2371,8 +2222,8 @@
     },
     {
      "line": 6,
-     "text": "how to ground hypotheses",
-     "skill": "how"
+     "text": "Trace the code to ground hypotheses",
+     "skill": null
     },
     {
      "line": 17,
@@ -2437,7 +2288,7 @@
     {
      "line": 7,
      "text": "Pin the behavior contract first",
-     "skill": "how"
+     "skill": null
     },
     {
      "line": 8,
