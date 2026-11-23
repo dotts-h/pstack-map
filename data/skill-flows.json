@@ -4,151 +4,16 @@
  "skills": {
   "architect": {
    "file": "skills/architect/SKILL.md",
-   "stepSource": "numbered list under \"## Start\"",
-   "steps": [
-    {
-     "n": 1,
-     "caption": "Ground",
-     "line": 15
-    },
-    {
-     "n": 2,
-     "caption": "Sketch",
-     "line": 16
-    },
-    {
-     "n": 3,
-     "caption": "Agree",
-     "line": 17
-    },
-    {
-     "n": 4,
-     "caption": "Implement",
-     "line": 18
-    },
-    {
-     "n": 5,
-     "caption": "Scrap",
-     "line": 19
-    }
-   ],
+   "stepSource": "no ordered steps in the file",
+   "steps": [],
    "inputs": [
     {
      "kind": "skill",
-     "name": "why",
-     "line": 23
-    },
-    {
-     "kind": "file",
-     "name": "references/runner-prompt.md",
-     "line": 29
-    },
-    {
-     "kind": "skill",
      "name": "arena",
-     "line": 29
-    },
-    {
-     "kind": "rule",
-     "name": "pstack-models.mdc",
-     "line": 31
-    },
-    {
-     "kind": "principle",
-     "name": "principle-exhaust-the-design-space",
-     "line": 33
-    },
-    {
-     "kind": "file",
-     "name": "references/design-red-flags.md",
-     "line": 35
-    },
-    {
-     "kind": "principle",
-     "name": "principle-foundational-thinking",
-     "line": 47
-    },
-    {
-     "kind": "principle",
-     "name": "principle-outcome-oriented-execution",
-     "line": 47
-    },
-    {
-     "kind": "skill",
-     "name": "interrogate",
-     "line": 47
-    },
-    {
-     "kind": "principle",
-     "name": "principle-redesign-from-first-principles",
-     "line": 57
-    },
-    {
-     "kind": "principle",
-     "name": "principle-fix-root-causes",
-     "line": 57
-    },
-    {
-     "kind": "principle",
-     "name": "principle-subtract-before-you-add",
-     "line": 74
-    },
-    {
-     "kind": "file",
-     "name": "references/rationale-template.md",
-     "line": 79
+     "line": 11
     }
    ],
-   "branches": [
-    {
-     "ask": 0,
-     "kind": "skip",
-     "q": "Is the work genuinely greenfield with no surrounding system to integrate?",
-     "skip": [
-      0
-     ],
-     "skipOn": "yes",
-     "line": 25,
-     "text": "Skip Phase A only when the work is genuinely greenfield with no surrounding system to integrate.",
-     "default": "no"
-    },
-    {
-     "ask": 2,
-     "kind": "opt-in",
-     "q": "Does the invoker explicitly ask?",
-     "yes": "surface it and pause for sign-off",
-     "no": "proceed directly to implementation with the synthesized design",
-     "skip": [
-      2
-     ],
-     "skipOn": "no",
-     "line": 45,
-     "text": "Opt in to a checkpoint when the invoker explicitly asks: \"/architect with checkpoint,\" \"stop and show me before implementing,\" or similar. Then surface the synthesized design and pause for sign-off.",
-     "default": "no"
-    },
-    {
-     "ask": 2,
-     "kind": "if",
-     "q": "Does the human push back on the shape (in a checkpoint or after the fact)?",
-     "yes": "treat that as Phase A evidence",
-     "no": "carry on",
-     "skip": [],
-     "line": 49,
-     "text": "If the human pushes back on the shape (in a checkpoint or after the fact), treat that as Phase A evidence. Re-ground and re-run Phase B before writing more code.",
-     "default": "no"
-    },
-    {
-     "ask": 4,
-     "kind": "if",
-     "q": "Does implementation keep producing friction the sketch can't absorb?",
-     "yes": "throw the sketch out",
-     "no": "carry on",
-     "skip": [],
-     "line": 57,
-     "text": "If implementation keeps producing friction the sketch can't absorb, throw the sketch out. Don't bolt fixes onto a wrong design, per the **redesign-from-first-principles** and **fix-root-causes** principle skills.",
-     "default": "no"
-    }
-   ]
+   "branches": []
   },
   "arena": {
    "file": "skills/arena/SKILL.md",
@@ -919,17 +784,17 @@
     {
      "n": 5,
      "caption": "Playbooks and principles",
-     "line": 120
+     "line": 119
     },
     {
      "n": 6,
      "caption": "Fix a run that went wrong",
-     "line": 137
+     "line": 136
     },
     {
      "n": 7,
      "caption": "Make pstack my own",
-     "line": 152
+     "line": 151
     }
    ],
    "inputs": [
@@ -946,7 +811,7 @@
     {
      "kind": "file",
      "name": "references/recipes.md",
-     "line": 163
+     "line": 162
     }
    ],
    "branches": [
@@ -992,40 +857,30 @@
     {
      "n": 1,
      "caption": "Principles",
-     "line": 38
+     "line": 31
     },
     {
      "n": 2,
      "caption": "Autonomy",
-     "line": 81
+     "line": 74
     },
     {
      "n": 3,
      "caption": "Subagents",
-     "line": 91
+     "line": 84
     },
     {
      "n": 4,
      "caption": "Writing the reply",
-     "line": 103
+     "line": 102
     },
     {
      "n": 5,
-     "caption": "Comments",
-     "line": 117
-    },
-    {
-     "n": 6,
      "caption": "Playbooks",
-     "line": 121
+     "line": 106
     }
    ],
    "inputs": [
-    {
-     "kind": "principle",
-     "name": "principle-model-the-domain",
-     "line": 21
-    },
     {
      "kind": "skill",
      "name": "architect",
@@ -1034,62 +889,52 @@
     {
      "kind": "skill",
      "name": "swarm",
-     "line": 23
+     "line": 22
     },
     {
      "kind": "skill",
      "name": "arena",
-     "line": 23
+     "line": 22
     },
     {
      "kind": "skill",
      "name": "interrogate",
-     "line": 24
+     "line": 22
     },
     {
      "kind": "skill",
      "name": "unslop",
-     "line": 26
+     "line": 23
     },
     {
      "kind": "skill",
      "name": "technical-writing",
-     "line": 27
+     "line": 23
     },
     {
      "kind": "skill",
      "name": "no-comments",
-     "line": 29
+     "line": 24
     },
     {
      "kind": "skill",
      "name": "benchmark-checklist",
-     "line": 31
-    },
-    {
-     "kind": "file",
-     "name": "references/bugbot-triage.md",
-     "line": 34
+     "line": 26
     },
     {
      "kind": "skill",
      "name": "show-me-your-work",
-     "line": 36
+     "line": 29
     },
     {
      "kind": "principle",
      "name": "principle-sequence-verifiable-units",
-     "line": 68
-    },
-    {
-     "kind": "skill",
-     "name": "reflect",
-     "line": 93
+     "line": 61
     },
     {
      "kind": "skill",
      "name": "figure-it-out",
-     "line": 125
+     "line": 108
     }
    ],
    "branches": []
@@ -1150,89 +995,10 @@
   },
   "reflect": {
    "file": "skills/reflect/SKILL.md",
-   "stepSource": "Phase/Step headings",
-   "steps": [
-    {
-     "n": 1,
-     "caption": "Locate the active transcript",
-     "line": 13
-    },
-    {
-     "n": 2,
-     "caption": "Spawn three reviewers in parallel",
-     "line": 23
-    },
-    {
-     "n": 3,
-     "caption": "Synthesize",
-     "line": 37
-    },
-    {
-     "n": 4,
-     "caption": "Structural enforcement check",
-     "line": 41
-    },
-    {
-     "n": 5,
-     "caption": "Apply",
-     "line": 45
-    },
-    {
-     "n": 6,
-     "caption": "Summarize for the user",
-     "line": 62
-    }
-   ],
-   "inputs": [
-    {
-     "kind": "rule",
-     "name": "pstack-models.mdc",
-     "line": 27
-    },
-    {
-     "kind": "skill",
-     "name": "poteto-mode",
-     "line": 27
-    },
-    {
-     "kind": "file",
-     "name": "references/judgment-reviewer.md",
-     "line": 31
-    },
-    {
-     "kind": "file",
-     "name": "references/tooling-reviewer.md",
-     "line": 32
-    },
-    {
-     "kind": "file",
-     "name": "references/divergent-reviewer.md",
-     "line": 33
-    },
-    {
-     "kind": "file",
-     "name": "references/synthesizer.md",
-     "line": 39
-    },
-    {
-     "kind": "principle",
-     "name": "principle-encode-lessons-in-structure",
-     "line": 43
-    }
-   ],
-   "branches": [
-    {
-     "ask": 4,
-     "kind": "if",
-     "q": "Does your environment ship a SKILL.md validator?",
-     "yes": "run it on every touched skill before declaring done",
-     "no": "carry on",
-     "skip": [],
-     "line": 60,
-     "text": "If your environment ships a SKILL.md validator, run it on every touched skill before declaring done.",
-     "default": "no"
-    }
-   ]
+   "stepSource": "no ordered steps in the file",
+   "steps": [],
+   "inputs": [],
+   "branches": []
   },
   "setup-pstack": {
    "file": "skills/setup-pstack/SKILL.md",
@@ -1242,7 +1008,7 @@
     {
      "kind": "skill",
      "name": "arena",
-     "line": 37
+     "line": 38
     }
    ],
    "branches": []
@@ -1562,44 +1328,39 @@
     {
      "n": 1,
      "caption": "Vary the rhythm",
-     "line": 21
+     "line": 17
     },
     {
      "n": 2,
      "caption": "Pick the mode first (Diátaxis)",
-     "line": 30
+     "line": 23
     },
     {
      "n": 3,
      "caption": "Write sentences to the reader (Google developer style)",
-     "line": 51
+     "line": 32
     },
     {
      "n": 4,
      "caption": "Make statements load one at a time (STE rules)",
-     "line": 65
+     "line": 44
     },
     {
      "n": 5,
      "caption": "Leave no sentence open to two readings (Global English)",
-     "line": 76
+     "line": 54
     },
     {
      "n": 6,
      "caption": "Voice and repo specifics",
-     "line": 91
-    },
-    {
-     "n": 7,
-     "caption": "Worked example",
-     "line": 98
+     "line": 65
     }
    ],
    "inputs": [
     {
      "kind": "skill",
      "name": "unslop",
-     "line": 19
+     "line": 67
     }
    ],
    "branches": []
@@ -1633,143 +1394,143 @@
    "steps": [
     {
      "n": 1,
-     "caption": "Superficial -ing phrases",
-     "line": 17
+     "caption": "No trailing \"-ing\" phrases that add no fact…",
+     "line": 13
     },
     {
      "n": 2,
-     "caption": "Vague attributions",
-     "line": 18
+     "caption": "No vague attributions (\"experts believe\")",
+     "line": 14
     },
     {
      "n": 3,
-     "caption": "AI vocabulary",
-     "line": 22
+     "caption": "No AI vocabulary",
+     "line": 15
     },
     {
      "n": 4,
-     "caption": "Fancy ways to say \"is\"",
-     "line": 23
+     "caption": "Say \"is\" or \"has\", not \"serves as\", \"stands as\", \"boasts\",…",
+     "line": 16
     },
     {
      "n": 5,
-     "caption": "\"Not just X, but Y.\"",
-     "line": 24
+     "caption": "No \"not just X, but Y\"",
+     "line": 17
     },
     {
      "n": 6,
-     "caption": "Rule of three",
-     "line": 25
+     "caption": "Don't force ideas into threes",
+     "line": 18
     },
     {
      "n": 7,
-     "caption": "Synonym cycling",
-     "line": 26
+     "caption": "One name per thing",
+     "line": 19
     },
     {
      "n": 8,
-     "caption": "False ranges",
-     "line": 27
+     "caption": "No \"from X to Y\" unless X and Y sit on a real scale",
+     "line": 20
     },
     {
      "n": 9,
-     "caption": "Em dash overuse",
-     "line": 31
+     "caption": "No em dashes, en dashes, or hyphens used as dashes, and no…",
+     "line": 21
     },
     {
      "n": 10,
-     "caption": "Colon overuse",
-     "line": 32
+     "caption": "A colon goes before a list or an example, never mid-sentence…",
+     "line": 22
     },
     {
      "n": 11,
-     "caption": "Boldface overuse",
-     "line": 33
+     "caption": "Don't bold every proper noun or acronym",
+     "line": 23
     },
     {
      "n": 12,
-     "caption": "Inline-header lists",
-     "line": 34
+     "caption": "No bold label and colon that restates its line (\"Performance",
+     "line": 24
     },
     {
      "n": 13,
-     "caption": "Title case headings",
-     "line": 35
+     "caption": "Sentence case headings",
+     "line": 25
     },
     {
      "n": 14,
-     "caption": "Decorative emojis",
-     "line": 36
+     "caption": "No decorative emojis",
+     "line": 26
     },
     {
      "n": 15,
-     "caption": "Curly quotes",
-     "line": 37
+     "caption": "Straight quotes",
+     "line": 27
     },
     {
      "n": 16,
-     "caption": "Chatbot phrases",
-     "line": 41
+     "caption": "No chatbot phrases (\"I hope this helps!\", \"Let me know if...\")",
+     "line": 28
     },
     {
      "n": 17,
-     "caption": "Sycophantic tone",
-     "line": 42
+     "caption": "No praise or agreement openers",
+     "line": 29
     },
     {
      "n": 18,
-     "caption": "Filler phrases",
-     "line": 46
+     "caption": "Cut filler",
+     "line": 30
     },
     {
      "n": 19,
-     "caption": "Excessive hedging",
-     "line": 47
+     "caption": "One hedge at most",
+     "line": 31
     },
     {
      "n": 20,
-     "caption": "Generic conclusions",
-     "line": 48
+     "caption": "No generic conclusions",
+     "line": 32
     },
     {
      "n": 21,
-     "caption": "Abstract metaphor nouns",
-     "line": 52
+     "caption": "No abstract metaphor nouns",
+     "line": 33
     },
     {
      "n": 22,
      "caption": "Say what it does, not how it feels",
-     "line": 56
+     "line": 34
     },
     {
      "n": 23,
-     "caption": "Shorten or split dense sentences",
-     "line": 57
+     "caption": "One idea per sentence",
+     "line": 35
     },
     {
      "n": 24,
      "caption": "Active voice",
-     "line": 58
+     "line": 36
     },
     {
      "n": 25,
-     "caption": "Cut adverbs, or use a stronger verb",
-     "line": 59
+     "caption": "Cut adverbs or use a stronger verb",
+     "line": 37
     },
     {
      "n": 26,
-     "caption": "Prefer the plain word",
-     "line": 60
+     "caption": "Use the plain word",
+     "line": 38
     },
     {
      "n": 27,
-     "caption": "Mannered prose",
-     "line": 61
+     "caption": "No metaphor, aphorism, personified code, or figurative verb…",
+     "line": 39
     },
     {
      "n": 28,
-     "caption": "Over-compression",
-     "line": 62
+     "caption": "Write whole sentences with their articles and verbs",
+     "line": 40
     }
    ],
    "inputs": [],
@@ -1901,53 +1662,7 @@
   },
   "babysit": {
    "file": "skills/poteto-mode/playbooks/babysit.md",
-   "steps": [
-    {
-     "line": 7,
-     "text": "Declare the mode and resolve the forge before any poll",
-     "skill": null
-    },
-    {
-     "line": 8,
-     "text": "Work the merge frontier and nothing above it",
-     "skill": null
-    },
-    {
-     "line": 9,
-     "text": "One babysitter per stack",
-     "skill": null
-    },
-    {
-     "line": 10,
-     "text": "Never mutate stack topology",
-     "skill": null
-    },
-    {
-     "line": 11,
-     "text": "Order is conflicts, then review threads, then CI",
-     "skill": null
-    },
-    {
-     "line": 12,
-     "text": "Trust the active forge's verdict, not a green check list",
-     "skill": null
-    },
-    {
-     "line": 19,
-     "text": "Classify CI before any retrigger",
-     "skill": null
-    },
-    {
-     "line": 20,
-     "text": "Bugbot is triaged skeptically, always",
-     "skill": null
-    },
-    {
-     "line": 21,
-     "text": "Stop at the human's line",
-     "skill": null
-    }
-   ]
+   "steps": []
   },
   "bug-fix": {
    "file": "skills/poteto-mode/playbooks/bug-fix.md",
@@ -2034,7 +1749,7 @@
     },
     {
      "line": 6,
-     "text": "architect for parallel design exploration",
+     "text": "architect for the shape",
      "skill": "architect"
     },
     {
@@ -2149,42 +1864,28 @@
     },
     {
      "line": 6,
-     "text": "Settle open questions by prototype before you write",
+     "text": "Settle open questions by prototype before you write, per…",
      "skill": null
     },
     {
      "line": 7,
-     "text": "Explore in subagents with subagent_type",
+     "text": "Write the plan file",
      "skill": null
     },
     {
      "line": 8,
-     "text": "Copy the skeleton below into the plan file and fill every…",
+     "text": "Tests alone are not sufficient verification",
      "skill": null
     },
     {
      "line": 9,
-     "text": "Write under /technical-writing in full, then /unslop",
-     "skill": null
-    },
-    {
-     "line": 10,
-     "text": "Run node pstack/skills/poteto-mode/scripts/check-plan.mjs…",
-     "skill": null
-    },
-    {
-     "line": 11,
-     "text": "Hand back",
+     "text": "Hand back the plan path and stop",
      "skill": null
     }
    ]
   },
   "opening-a-pr": {
    "file": "skills/poteto-mode/playbooks/opening-a-pr.md",
-   "steps": []
-  },
-  "orchestrate": {
-   "file": "skills/poteto-mode/playbooks/orchestrate.md",
    "steps": []
   },
   "pause-safely": {
