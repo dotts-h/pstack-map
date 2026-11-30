@@ -4,20 +4,20 @@
     "repo": "cursor/plugins",
     "url": "https://github.com/cursor/plugins",
     "pluginPath": "pstack",
-    "commit": "7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9",
-    "commitShort": "7a58391",
-    "commitDate": "2026-11-22T01:02:37.000Z",
-    "version": "0.15.46",
-    "sourceUrlTemplate": "https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/{path}",
+    "commit": "4d5593ed7f5d978ab643800443aad3d8c131d289",
+    "commitShort": "4d5593e",
+    "commitDate": "2026-11-29T05:18:32.000Z",
+    "version": "0.15.49",
+    "sourceUrlTemplate": "https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/{path}",
     "license": "MIT",
-    "licenseUrl": "https://github.com/cursor/plugins/blob/7a583913eb1b8d1a0ee76753d1a2cf072e7b54f9/pstack/LICENSE",
+    "licenseUrl": "https://github.com/cursor/plugins/blob/4d5593ed7f5d978ab643800443aad3d8c131d289/pstack/LICENSE",
     "copyright": "Copyright (c) 2026 Lauren Tan",
     "author": "Lauren Tan"
   },
   "generator": "scripts/extract-graph.mjs",
   "counts": {
-    "nodes": 118,
-    "edges": 325,
+    "nodes": 120,
+    "edges": 330,
     "nodesByKind": {
       "agent": 2,
       "automation": 4,
@@ -25,18 +25,18 @@
       "principle": 24,
       "reference": 17,
       "router": 1,
-      "script": 15,
-      "skill": 33
+      "script": 16,
+      "skill": 34
     },
     "edgesByType": {
       "applies": 75,
-      "imports": 26,
+      "imports": 29,
       "loads": 3,
-      "references": 216,
-      "runs": 5
+      "references": 217,
+      "runs": 6
     },
     "edgesByMode": {
-      "always": 208,
+      "always": 213,
       "conditional": 46,
       "step": 71
     }
@@ -1336,10 +1336,10 @@
       "name": "render.md",
       "title": "Render a chart",
       "group": "statechart",
-      "description": "Render each `.mmd` file that you show with the npm package `pele@1.9.0`, and give the user the SVG. Install Pele once, outside the repo. Write each SVG next to its `.mmd` file, with the same name. The API is at https://pele.run/api. Pass `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }` as the options of `render`. Pele's defaults are smaller than a chart of 500 states can be. When Pele throws a `PeleError`, show the user the Mermaid text and the error.",
+      "description": "Render each `.mmd` file that you show with the npm package `pele@1.9.0`, and give the operator the SVG. Install Pele once, outside the repo. Write each SVG next to its `.mmd` file, with the same name. The API is at https://pele.run/api. Pass `{ limit: 1_000_000, outputLimit: 8_000_000, maxEdges: 10_000 }` as the options of `render`. Pele's defaults are smaller than a chart of 500 states can be. When Pele throws a `PeleError`, show the operator the Mermaid text and the error.",
       "path": "pstack/skills/statechart/references/render.md",
       "owner": "statechart",
-      "lines": 93,
+      "lines": 231,
       "flags": {},
       "degree": {
         "in": 2,
@@ -1571,6 +1571,46 @@
       }
     },
     {
+      "id": "script:statechart/lean/",
+      "kind": "script",
+      "name": "lean/",
+      "title": null,
+      "group": "statechart",
+      "description": "",
+      "path": "pstack/skills/statechart/scripts/lean",
+      "owner": "statechart",
+      "lines": 4627,
+      "flags": {},
+      "files": [
+        "pstack/skills/statechart/scripts/lean/backends/lemma-chart.ts",
+        "pstack/skills/statechart/scripts/lean/backends/mermaid.ts",
+        "pstack/skills/statechart/scripts/lean/backends/proof-chart.ts",
+        "pstack/skills/statechart/scripts/lean/backends/report.ts",
+        "pstack/skills/statechart/scripts/lean/frontends/facts.ts",
+        "pstack/skills/statechart/scripts/lean/frontends/view.ts",
+        "pstack/skills/statechart/scripts/lean/ir.ts",
+        "pstack/skills/statechart/scripts/lean/passes/attribute.ts",
+        "pstack/skills/statechart/scripts/lean/passes/blocks.ts",
+        "pstack/skills/statechart/scripts/lean/passes/budget.ts",
+        "pstack/skills/statechart/scripts/lean/passes/check.ts",
+        "pstack/skills/statechart/scripts/lean/passes/contract.ts",
+        "pstack/skills/statechart/scripts/lean/passes/fold.ts",
+        "pstack/skills/statechart/scripts/lean/passes/inline.ts",
+        "pstack/skills/statechart/scripts/lean/passes/mark.ts",
+        "pstack/skills/statechart/scripts/lean/passes/reduce.ts",
+        "pstack/skills/statechart/scripts/lean/passes/trust.ts",
+        "pstack/skills/statechart/scripts/lean/passes/view-lemmas.ts",
+        "pstack/skills/statechart/scripts/lean/pipeline.ts",
+        "pstack/skills/statechart/scripts/lean/run.ts",
+        "pstack/skills/statechart/scripts/lean/toolchain.ts"
+      ],
+      "degree": {
+        "in": 4,
+        "out": 0,
+        "total": 4
+      }
+    },
+    {
       "id": "script:statechart/passes/",
       "kind": "script",
       "name": "passes/",
@@ -1640,12 +1680,12 @@
       "description": "",
       "path": "pstack/skills/statechart/scripts/statechart.ts",
       "owner": "statechart",
-      "lines": 165,
+      "lines": 233,
       "flags": {},
       "degree": {
         "in": 2,
-        "out": 4,
-        "total": 6
+        "out": 5,
+        "total": 7
       }
     },
     {
@@ -1657,7 +1697,7 @@
       "description": "",
       "path": "pstack/skills/statechart/scripts/test",
       "owner": "statechart",
-      "lines": 6254,
+      "lines": 13965,
       "flags": {},
       "files": [
         "pstack/skills/statechart/scripts/test/chart.test.ts",
@@ -1710,6 +1750,33 @@
         "pstack/skills/statechart/scripts/test/drawn.ts",
         "pstack/skills/statechart/scripts/test/java.ts",
         "pstack/skills/statechart/scripts/test/labels.ts",
+        "pstack/skills/statechart/scripts/test/lean-attribute.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-cli.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/BranchFold/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Clean/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Clean/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/CustomAxiom/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/EquationArms/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/ErrorTactic/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/InlineSubproof/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/Mutual/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/NativeDecide/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/TermMode/report.md",
+        "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/facts.json",
+        "pstack/skills/statechart/scripts/test/lean-corpus/WithSorry/report.md",
+        "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-live.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-render.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+        "pstack/skills/statechart/scripts/test/lean-view.test.ts",
         "pstack/skills/statechart/scripts/test/messages.test.ts",
         "pstack/skills/statechart/scripts/test/pipeline.test.ts",
         "pstack/skills/statechart/scripts/test/plain-tlc.test.ts",
@@ -1719,8 +1786,8 @@
       ],
       "degree": {
         "in": 0,
-        "out": 8,
-        "total": 8
+        "out": 9,
+        "total": 9
       }
     },
     {
@@ -1732,12 +1799,12 @@
       "description": "",
       "path": "pstack/skills/statechart/scripts/worker.ts",
       "owner": "statechart",
-      "lines": 35,
+      "lines": 64,
       "flags": {},
       "degree": {
         "in": 1,
-        "out": 3,
-        "total": 4
+        "out": 4,
+        "total": 5
       }
     },
     {
@@ -2127,17 +2194,17 @@
       "title": "Poteto help",
       "group": "skills",
       "description": "Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Type /poteto-help with a question.",
-      "text": "---\nname: poteto-help\ndescription: Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Type /poteto-help with a question.\ndisable-model-invocation: true\n---\n\n# Poteto help\n\nAnswer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.\n\nA message that asks for work, such as \"use pstack to fix this bug\", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md), do the work under it, and mention once that a Custom Mode keeps it on.\n\nThis file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/cursor/plugins/blob/main/pstack/` followed by its path.\n\n## Find out what they need\n\nInfer the need from the message and the conversation. A named situation, such as \"which skill reviews a PR?\", goes straight to its section. If the need is still unclear, ask one multiple-choice question with these options, then answer only the section they pick:\n\n- Get set up\n- Start a task with `/poteto-mode`\n- Pick a skill for a situation\n- Fix a run that went wrong\n- Make pstack my own\n\nCheck the state that changes the answer, and mention it only when it does:\n\n- No `~/.cursor/rules/pstack-models.mdc` means `/setup-pstack` hasn't run for this user, so every role uses its default model.\n- No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.\n- No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.\n\nWhen the model rule is missing and it matters, ask whether the user wants to pick a model for each role and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:\n\n- Now: give them `/setup-pstack` to type, and answer their question too.\n- Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-pstack`.\n\n## Get set up\n\n1. Install with `/add-plugin pstack` in chat, or from Customize in the sidebar.\n2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.\n3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.\n\nInstalling changes nothing until the user invokes a skill. Only `/setup-pstack` loads from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).\n\nIf cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.\n\npstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. There, each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.\n\nOther tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/poteto-mode`, `/how`, and `/teach`, spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.\n\n## Start a task with `/poteto-mode`\n\n`/poteto-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](../../docs/guide/02-poteto-mode.md) has examples.\n\nWhether `/poteto-mode` stays on depends on how the user starts it:\n\n- Enter on `/poteto-mode` attaches the skill to one message. It fades as the chat moves on.\n- Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode. It stays in context every turn until the user exits the mode, and it stays out of casual turns.\n- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/poteto-mode`.\n\nLink [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, \"new task\" makes the mode match a fresh playbook. `/poteto-mode` already uses `poteto-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: \"poteto-agent\"`.\n\n## Pick a skill\n\nThe default answer is `/poteto-mode`, which runs most of the others when its steps need them. Name a skill directly when the user wants more or less of something than the playbook gives. Read the skill before you recommend it, and give one example prompt.\n\n| The user wants to | Skill |\n|---|---|\n| Do any non-trivial task with rigor | [`/poteto-mode`](../poteto-mode/SKILL.md) |\n| Check that the agent understood their goal and the problem before it starts | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |\n| Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/sharpen`](../sharpen/SKILL.md) |\n| Know how code works now, or where new code should live | [`/how`](../how/SKILL.md) |\n| Know why code is shaped this way, or where a number came from | [`/why`](../why/SKILL.md) |\n| Understand a change or subsystem, explained plainly | [`/teach`](../teach/SKILL.md) |\n| Catch up on their own recent work on a topic | [`/recall`](../recall/SKILL.md) |\n| Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | [`/ketchup`](../ketchup/SKILL.md) |\n| Catch up like `/ketchup`, in a short subtitled video of slides, with the waiting calls as text under it | [`/ketchup-video`](../ketchup-video/SKILL.md) |\n| Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |\n| Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |\n| Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |\n| Run parallel checks over slices, or race workers, as cloud agents | [`/swarm`](../swarm/SKILL.md) |\n| Have different models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |\n| Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |\n| Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |\n| Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |\n| Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |\n| Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |\n| Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |\n| Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |\n| Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |\n| Formally verify a race, invariant, or other property that tests rarely reach | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |\n| Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |\n| Show a PM or designer what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`/statechart`](../statechart/SKILL.md) |\n| Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |\n| Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |\n| Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |\n| Pick a model for each role and a reasoning budget | [`/setup-pstack`](../setup-pstack/SKILL.md) |\n| Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |\n| Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |\n| Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |\n| Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |\n| Find their way around pstack | `/poteto-help` |\n\nIf a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.\n\nClose calls:\n\n- `/how` explains what the code does. `/why` explains the reasons. `/teach` runs one or both and explains the result plainly.\n- `/arena` gives every worker the same brief and merges the best parts. `/swarm` splits work into slices or a race and returns one report.\n- `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.\n- `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.\n- `/figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.\n\nNot in pstack:\n\n- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.\n- `/loop` and `/create-skill` are Cursor built-ins.\n- pstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.\n\n## Playbooks and principles\n\nPlaybooks are step lists inside `/poteto-mode`, not skills, so they have no slash command. Inside `/poteto-mode`, describing the task picks one, and these phrases name one directly:\n\n- \"babysit this pr\" or \"check on pr 123\" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.\n- \"land the stack\" runs Shipping.\n- \"take over this branch\" runs Session pickup.\n- \"pause safely\" runs Pause safely.\n- \"full autopilot on this queue\" runs Autopilot-full. \"autopilot, don't merge\" runs Autopilot-stack.\n- \"run the eval playbook\" runs Eval.\n\nWithout `/poteto-mode`, a phrase such as \"babysit this pr\" can start Cursor's own skill for the same job instead. The Playbooks section of [`poteto-mode`](../poteto-mode/SKILL.md) lists every playbook. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.\n\npstack has no planning skill. Cursor's Plan Mode works alongside it. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.\n\nPrinciples are one-rule skills that `/poteto-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in \"apply prove it works. show me the real output.\" Typing `/principle-<name>` still loads one on demand. [Guide page 8](../../docs/guide/08-principles.md) lists them.\n\n## Fix a run that went wrong\n\n| Symptom | Fix |\n|---|---|\n| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode, or start each task with `/poteto-mode`. |\n| A question got treated as the next step of the last task | Say \"new task\", or say the turn doesn't need the mode. |\n| A new model choice had no effect | The rule from `/setup-pstack` applies to new chats. Start one. |\n| Runs cost more than expected | See the cost paragraph under Get set up. |\n| A skill didn't load on its own | Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill. |\n| Parallel agents overwrote each other | Give each agent its own worktree, or run them as cloud agents, which each get their own machine. |\n| An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/guide/07-overnight.md). |\n| The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |\n\nFor a run that drifts, [`references/prompting.md`](references/prompting.md) has one-line steers. [Guide page 10](../../docs/guide/10-recipes-and-pitfalls.md) has more pitfalls and the recipes worth copying.\n\n## Make pstack my own\n\n- [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/poteto-mode`.\n- [`/reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.\n- `/poteto-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.\n- Fix a misbehaving skill in its own PR, not inside the feature work where it went wrong.\n\n[Guide page 9](../../docs/guide/09-make-it-yours.md) covers each of these.\n\n## Reply\n\nLead with the answer. Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits, then the link to that file. Keep it short unless the user asked for the whole map.\n",
+      "text": "---\nname: poteto-help\ndescription: Guides users through pstack setup, /poteto-mode, and picking the skill, playbook, or principle for a task. Type /poteto-help with a question.\ndisable-model-invocation: true\n---\n\n# Poteto help\n\nAnswer the user's question about pstack, hand them a prompt they can send, and link the file the answer came from. For a help question, don't start the work. The user asked how, and a pstack run spends real tokens, so let them send the prompt.\n\nA message that asks for work, such as \"use pstack to fix this bug\", is not a help question. Read [`poteto-mode`](../poteto-mode/SKILL.md), do the work under it, and mention once that a Custom Mode keeps it on.\n\nThis file maps questions to the skills and guide pages that hold the answers. Those files own the details. Read the file you route to before you quote it, and trust it when it disagrees with this map. The links here point into the installed plugin, which the user may not be able to open, so give the user the file's public copy: `https://github.com/cursor/plugins/blob/main/pstack/` followed by its path.\n\n## Find out what they need\n\nInfer the need from the message and the conversation. A named situation, such as \"which skill reviews a PR?\", goes straight to its section. If the need is still unclear, ask one multiple-choice question with these options, then answer only the section they pick:\n\n- Get set up\n- Start a task with `/poteto-mode`\n- Pick a skill for a situation\n- Fix a run that went wrong\n- Make pstack my own\n\nCheck the state that changes the answer, and mention it only when it does:\n\n- No `~/.cursor/rules/pstack-models.mdc` means `/setup-pstack` hasn't run for this user, so every role uses its default model.\n- No `verify-*` skill or other app harness in the project means agents have no scripted way to drive the app. Mention `/create-verification-skill` when the question is about proving a change works.\n- No formal verification skill in the project means no property is checked past what tests reach. Mention `/create-formal-verification-skill` when the question is about a race, an invariant, or another case tests rarely hit. When one exists and the code it covers changed after the commit it records as last in sync, mention `/maintain-formal-verification-skill` if the question touches that code.\n\nWhen the model rule is missing and it matters, ask whether the user wants to pick a model for each role and a reasoning budget now. It matters when the user is new, the question is about setup or cost, or the answer depends on which models run. Ask at most once per chat. If the need is also unclear, ask both questions together. Offer two choices:\n\n- Now: give them `/setup-pstack` to type, and answer their question too.\n- Later: answer their question, and add one line saying every role keeps its default model until they run `/setup-pstack`.\n\n## Get set up\n\n1. Install with `/add-plugin pstack` in chat, or from Customize in the sidebar.\n2. Run [`/setup-pstack`](../setup-pstack/SKILL.md). It asks for a reasoning budget, maps a model to each role, and writes a rule. The rule applies to new chats. Then it offers once each to generate a verification skill and a formal verification skill for the project, unless the project already has one.\n3. Start a real task with `/poteto-mode`, a goal, and a check that can pass or fail.\n\nInstalling changes nothing until the user invokes a skill. Only `/setup-pstack` loads from the user's words. The [README](../../README.md) and [guide page 1](../../docs/guide/01-setup.md) have the details. Offer to word their first prompt with them, per [`references/prompting.md`](references/prompting.md).\n\nIf cost is the worry, say where the tokens go and how to spend fewer. pstack spends extra tokens on subagents and review panels. Rerun `/setup-pstack` and pick a smaller budget or cheaper models. A role set to `auto` or `inherit-parent` runs on the chat's model, which saves tokens when the chat runs on Auto or a cheaper model. A shorter panel list runs fewer subagents, one for each entry. Save `/poteto-mode` for work that needs rigor.\n\npstack is built for Cursor, and it also installs in Claude Code with `/plugin marketplace add cursor/plugins`, then `/plugin install pstack@cursor-plugins`. There, each command takes a `pstack:` prefix, such as `/pstack:poteto-mode`. The [Claude Code adapter](../../docs/harness/claude-code.md) maps the Cursor names, and a step that needs a Cursor-only feature, such as Bugbot or Automations, is skipped with a one-line note.\n\nOther tools can read the skills, because they use the Agent Skills format. But most workflow skills, including `/poteto-mode`, `/how`, and `/teach`, spawn Cursor subagents, some with per-role models, and Custom Modes and `/loop` are Cursor features, so those parts may not work there.\n\n## Start a task with `/poteto-mode`\n\n`/poteto-mode` matches the task to a playbook, copies the playbook's steps into the todo list, and runs the other skills as the steps need them. A good prompt states the goal and how to tell it's done. It doesn't list skills, because a hand-written sequence tends to drop or reorder steps the playbook would keep. Read [`references/prompting.md`](references/prompting.md) before you help word one. [Guide page 2](../../docs/guide/02-poteto-mode.md) has examples.\n\nWhether `/poteto-mode` stays on depends on how the user starts it:\n\n- Enter on `/poteto-mode` attaches the skill to one message. It fades as the chat moves on.\n- Option+Enter on Mac or Alt+Enter on Windows, or Use as Mode from the skill entry, makes it a Custom Mode. It stays in context every turn until the user exits the mode, and it stays out of casual turns.\n- Cursor's docs list Custom Modes in the Agents Window and the CLI. Elsewhere, start each new task with `/poteto-mode`.\n\nLink [Cursor's skills docs](https://cursor.com/docs/skills) when this comes up. Mid-chat, \"new task\" makes the mode match a fresh playbook. `/poteto-mode` already uses `poteto-agent` for the subagents its playbook steps spawn. To get the same style from a subagent of your own, spawn it with `subagent_type: \"poteto-agent\"`.\n\n## Pick a skill\n\nThe default answer is `/poteto-mode`, which runs most of the others when its steps need them. Name a skill directly when the user wants more or less of something than the playbook gives. Read the skill before you recommend it, and give one example prompt.\n\n| The user wants to | Skill |\n|---|---|\n| Do any non-trivial task with rigor | [`/poteto-mode`](../poteto-mode/SKILL.md) |\n| Check that the agent understood their goal and the problem before it starts | [`/in-your-own-words`](../in-your-own-words/SKILL.md) |\n| Get a prompt rewritten deeper, not bigger, before sending it: what a top professional would add, their raw material and methods, and an outside check. It returns the prompt and doesn't do the task | [`/sharpen`](../sharpen/SKILL.md) |\n| Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/reframe`](../reframe/SKILL.md) |\n| Know how code works now, or where new code should live | [`/how`](../how/SKILL.md) |\n| Know why code is shaped this way, or where a number came from | [`/why`](../why/SKILL.md) |\n| Understand a change or subsystem, explained plainly | [`/teach`](../teach/SKILL.md) |\n| Catch up on their own recent work on a topic | [`/recall`](../recall/SKILL.md) |\n| Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | [`/ketchup`](../ketchup/SKILL.md) |\n| Catch up like `/ketchup`, in a short subtitled video of slides, with the waiting calls as text under it | [`/ketchup-video`](../ketchup-video/SKILL.md) |\n| Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |\n| Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |\n| Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |\n| Run parallel checks over slices, or race workers, as cloud agents | [`/swarm`](../swarm/SKILL.md) |\n| Have different models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |\n| Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |\n| Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |\n| Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |\n| Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |\n| Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |\n| Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |\n| Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |\n| Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |\n| Formally verify a race, invariant, or other property that tests rarely reach | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |\n| Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |\n| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/statechart`](../statechart/SKILL.md) |\n| Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |\n| Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |\n| Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |\n| Pick a model for each role and a reasoning budget | [`/setup-pstack`](../setup-pstack/SKILL.md) |\n| Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |\n| Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |\n| Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |\n| Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |\n| Find their way around pstack | `/poteto-help` |\n\nIf a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.\n\nClose calls:\n\n- `/how` explains what the code does. `/why` explains the reasons. `/teach` runs one or both and explains the result plainly.\n- `/arena` gives every worker the same brief and merges the best parts. `/swarm` splits work into slices or a race and returns one report.\n- `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.\n- `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.\n- `/figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.\n\nNot in pstack:\n\n- `/deslop`, `control-cli`, and `control-ui` ship in the `cursor-team-kit` plugin.\n- `/loop` and `/create-skill` are Cursor built-ins.\n- pstack has no `/orchestrate` skill. If the slash menu shows `/orchestrate`, another plugin provides it.\n\n## Playbooks and principles\n\nPlaybooks are step lists inside `/poteto-mode`, not skills, so they have no slash command. Inside `/poteto-mode`, describing the task picks one, and these phrases name one directly:\n\n- \"babysit this pr\" or \"check on pr 123\" runs Babysit. It drives the PR to merge-ready and stops there. It doesn't merge unless the user asks to merge, land, or ship.\n- \"land the stack\" runs Shipping.\n- \"take over this branch\" runs Session pickup.\n- \"pause safely\" runs Pause safely.\n- \"full autopilot on this queue\" runs Autopilot-full. \"autopilot, don't merge\" runs Autopilot-stack.\n- \"run the eval playbook\" runs Eval.\n\nWithout `/poteto-mode`, a phrase such as \"babysit this pr\" can start Cursor's own skill for the same job instead. The Playbooks section of [`poteto-mode`](../poteto-mode/SKILL.md) lists every playbook. [Guide page 6](../../docs/guide/06-verify-and-ship.md) covers opening, babysitting, and landing a PR.\n\npstack has no planning skill. Cursor's Plan Mode works alongside it. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which writes the plan and doesn't implement it. For a design question, the Prototype playbook or `/architect` settles it in code first.\n\nPrinciples are one-rule skills that `/poteto-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in \"apply prove it works. show me the real output.\" Typing `/principle-<name>` still loads one on demand. [Guide page 8](../../docs/guide/08-principles.md) lists them.\n\n## Fix a run that went wrong\n\n| Symptom | Fix |\n|---|---|\n| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode, or start each task with `/poteto-mode`. |\n| A question got treated as the next step of the last task | Say \"new task\", or say the turn doesn't need the mode. |\n| A new model choice had no effect | The rule from `/setup-pstack` applies to new chats. Start one. |\n| Runs cost more than expected | See the cost paragraph under Get set up. |\n| A skill didn't load on its own | Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill. |\n| Parallel agents overwrote each other | Give each agent its own worktree, or run them as cloud agents, which each get their own machine. |\n| An overnight run moved but finished nothing | `/loop` needs a check that can pass or fail, not a duration. See [guide page 7](../../docs/guide/07-overnight.md). |\n| The reply claims success from a green build | Ask for the real command, flow, stored value, or profile. That's the prove-it-works principle. |\n\nFor a run that drifts, [`references/prompting.md`](references/prompting.md) has one-line steers. [Guide page 10](../../docs/guide/10-recipes-and-pitfalls.md) has more pitfalls and the recipes worth copying.\n\n## Make pstack my own\n\n- [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/poteto-mode`.\n- [`/reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.\n- `/poteto-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.\n- Fix a misbehaving skill in its own PR, not inside the feature work where it went wrong.\n\n[Guide page 9](../../docs/guide/09-make-it-yours.md) covers each of these.\n\n## Reply\n\nLead with the answer. Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits, then the link to that file. Keep it short unless the user asked for the whole map.\n",
       "path": "pstack/skills/poteto-help/SKILL.md",
       "owner": null,
-      "lines": 162,
+      "lines": 163,
       "flags": {
         "disable-model-invocation": true
       },
       "degree": {
         "in": 0,
-        "out": 40,
-        "total": 40
+        "out": 41,
+        "total": 41
       }
     },
     {
@@ -2178,6 +2245,26 @@
         "in": 2,
         "out": 0,
         "total": 2
+      }
+    },
+    {
+      "id": "reframe",
+      "kind": "skill",
+      "name": "reframe",
+      "title": null,
+      "group": "skills",
+      "description": "Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe.",
+      "text": "---\nname: reframe\ndescription: \"Teach the expert words for what the operator is building, borrow words from neighboring fields that solved the same problem, then rewrite their description with them. Use for /reframe.\"\ndisable-model-invocation: true\n---\n\nTeach the operator the expert words for what they are building. Start from their own files, code and description, not a summary.\n\nIf their description could name more than one problem, first list the two or three problems it could be, each with the one term that names it and the sign that would tell it apart from the others. Then teach the words for the most likely one and say why you picked it.\n\n1. Give 8 to 12 terms, ranked by how much each would change what gets built. For each, give the word and its meaning in one plain sentence, the part of their description it names, one real project, paper or system that uses it that way, with a link, and what it lets them ask an agent for.\n2. Pick 2 or 3 neighboring fields that solved the same shape of problem under other names. For each, say what carries over, where the analogy breaks, and which terms come back.\n3. Name what they didn't mention but should care about.\n4. Rewrite their description with the new words.\n\nOpen every link and confirm it uses the term that way. Cut any citation you can't confirm. No padding.\n",
+      "path": "pstack/skills/reframe/SKILL.md",
+      "owner": null,
+      "lines": 16,
+      "flags": {
+        "disable-model-invocation": true
+      },
+      "degree": {
+        "in": 1,
+        "out": 0,
+        "total": 1
       }
     },
     {
@@ -2244,18 +2331,18 @@
       "name": "statechart",
       "title": "Statechart",
       "group": "skills",
-      "description": "Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.",
-      "text": "---\nname: statechart\ndescription: \"Check a TLA+ model of a system that moves between states, such as a product flow, a protocol, or a service, and draw it as a Mermaid statechart. The report gives the shortest path to each state that breaks a rule. Use for /statechart, or to show a bug as a path through states.\"\ndisable-model-invocation: true\n---\n\n# Statechart\n\nThe chart shows how a system moves between states, in the words of the person who reads it. That person, the reader, decides whether the behavior is right.\n\n## Run\n\nWork in a scratch folder outside the repo. Write a TLA+ spec and its config. Then run:\n\n```sh\n<skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]\n```\n\n`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript. `scripts/statechart` is a POSIX shell script that picks one. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later.\n\nThe first run installs TLC and Java with mise and needs the network.\n\n## Write the spec\n\n- Write each rule that the reader agrees to as an INVARIANT. A rule can be about a screen, a result, a stored value, or a message. If the model has no variable for a rule, add the variable. Never weaken a rule to make it hold.\n- Write `Next` as a disjunction of the actions, such as `YouPressPlay \\/ YouPressStop`. If you do not, TLC names every step `Next`.\n- A state with no step out breaks `NoDeadlock`, also when it is a correct end state. When an INVARIANT or a PROPERTY already has that name, the rule is `CHECK_DEADLOCK`. Add to `Next` an action that is true only in the end states and changes nothing, such as `Done == phase \\in {\"paid\", \"failed\"} /\\ UNCHANGED vars`, and give it a label in `step()`.\n\n## Pick the chart\n\nYou do the work that needs judgment: the words on each state and arrow, the phases and their colors, the title, and the report to the reader. Put your work in a view module, and give it with `--view`.\n\nTo show the reader's words, the view exports `state(vars)`. The value that `state()` returns picks the form:\n\n- A string gives a flat chart: `export const state = (v) => (v.paid ? \"Paid\" : \"Paying\");`\n- An array gives parent states: `export const state = (v) => v.main.split(\".\");`\n- An object gives one parallel region for each key: `export const state = (v) => ({ Playback: v.playback, Volume: v.volume });`\n\nLabel each state with what the reader can see or cares about, such as \"Paying\" or \"Lease held, write pending\". Keep variable names out of labels. In `vars`, a TLA+ sequence is an object with keys from 1, so `v.pc[1]` is `pc[1]`. A set is an array.\n\nThe view can also export `step(action, from, to)`. It gets the TLC action name and the values before and after the step, and it returns the label of the arrow. Write each step label as the user sees it happen, such as \"you press play\" or \"the connect fails\". Do not name the code or the TLA+ action. Two actions that end the same in the chart get the same label, so that they share one arrow.\n\nWhen a step can occur only in some conditions, end its label with the condition in brackets, in the reader's words, such as `you press play [while the file loads]`. In a regions chart, the command writes the condition on the other regions on the arrow, in the words of their labels, such as `[when Offline]`. Your brackets replace it, and two arrows from one state can then look the same. So in a regions chart, do not write brackets for a condition on another region. When a value that no label shows decides where a step goes, name the result in the label, such as \"the roster read fails\".\n\nThe view can also export these:\n\n- `group(vars)` returns the name of a phase. Each chart state gets the color of its group. When the model states behind one chart state are in different groups, that state gets no color.\n- `colors` gives each group name a color class.\n- `title` is a string that the chart shows at the top.\n\nThe command calls `state()` and `group()` at most once for each model state, and `step()` at most once for each step. The chart and the report both use those answers. So make each function depend only on its arguments.\n\nThe chart does not draw a step that stays in one label. Split a label when the reader must see such a step.\n\nAim for about 20 arrows or fewer, because a busier chart is hard to read. First return coarser labels from `state()`. Give one label to values that act the same, and leave out a detail that the reader does not need, such as a call in flight whose return changes nothing. Keep each state of a bug path, and keep each mark. When a merge changes a `breaks` state to `mayBreak`, it hides where a rule breaks. Do not merge two states that break different rules, because the reader then cannot see which rule breaks where. If the chart is still too busy, return `null` from `step()` for the steps that the reader does not need, such as a reset that every state has, or a step whose arrow repeats what other arrows show. Obey these rules when you hide steps:\n\n- Keep each chart state reachable by arrows from a start state.\n- Keep at least one arrow out of each chart state that has a step out in the model.\n- Hide all the steps of an arrow, or none of them. When you hide only some, its condition gets narrower.\n- In the hand-off, say which steps the chart hides.\n\n## Read the report\n\n- In the chart, a state that breaks a rule has the class `breaks`. When only some model states behind it break the rule, it has the class `mayBreak`. The Legend names the rules of each mark. When two rules break, it names both on one mark, so say in the hand-off which state breaks which rule. In a regions chart, a state gets a mark when each combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, each state in that combination gets a mark.\n- TLC goes past a state that breaks a rule, so the chart shows the states after a bug.\n- Because TLC goes past bugs, a model with no limit on its states can run without end. Keep the constants small, or add a CONSTRAINT.\n- With a VIEW or a SYMMETRY, TLC counts states that it treats as the same as one state, and the chart draws that one state. An arrow can lead to it rather than to the state that the step reaches, and the report says so.\n- TLC checks the rules in each state past a CONSTRAINT or an ACTION_CONSTRAINT, but it does not explore that state or check it for deadlock. When TLC's shortest path for a rule ends in such a state, the chart draws that state, and the report gives that path. The chart does not draw the other states past the bound. A deadlock in such a state does not show. TLC also checks the rules after each step that an ACTION_CONSTRAINT excludes, also when it reaches the next state another way. When TLC's shortest path for a rule ends with such a step, the chart draws that step.\n- The command checks the rules with TLC on the config as written, with one worker. When a rule breaks, the command removes that rule and runs TLC again, until no rule breaks. After the first break, each run stops at 100,000 distinct states, so that a large model does not run without end. When a run reaches that bound or stops on an error, the report lists the rules that it did not check under \"Rules not checked\", and the chart does not mark them. A rule that is not checked can hold or break. To check it, remove the rules that break from the config, or make the model smaller. The bound adds a module that changes TLC's order of the variables, so for a property TLC can find a different counterexample than a run without the bound.\n- `tlc.out` is what TLC printed on the config as written. When the chart does not show the bug path of a rule that breaks, `tlc-RULE.out` is what TLC printed for the run that found it. When TLC repeats its first warning, plain TLC prints it twice, but `tlc.out` shows it once, because TLC leaves the second copy out of the output that this command reads. That happens only when Java runs with `-XX:+UseParallelGC`, since otherwise TLC's first warning is its advice to pass that flag, which it prints once.\n\n## Show the chart\n\nShow `chart.mmd` to the user as a `mermaid` code block. The chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.\n\nRender charts with Pele. When the user asks for an image, or a chart is too large to read as text, follow `references/render.md`. Do not use a different renderer unless the user asks for it.\n\n## Hand off\n\nGive each chart and its Mermaid text to the person who must decide. Add one line for each bug: the rule, the reader's sentence for that rule, and the path as the report numbers it. Say what the model leaves out. Give the command that makes the files again, with a new `--out` folder.\n\nWhen the model describes code, replay each bug path against the real code, as a test or a live repro, one step for each action. If a bug does not occur, think that the model is wrong until you show that it is not.\n",
+      "description": "Check a TLA+ model or a Lean 4 proof and draw it as Mermaid. For TLA+, checks rules with TLC and shows shortest bug paths. For Lean 4, draws lemma dependencies and proof trees in plain English, flagging unproven gaps, failing steps, native code, and custom axioms. Use for /statechart.",
+      "text": "---\nname: statechart\ndescription: \"Check a TLA+ model or a Lean 4 proof and draw it as Mermaid. For TLA+, checks rules with TLC and shows shortest bug paths. For Lean 4, draws lemma dependencies and proof trees in plain English, flagging unproven gaps, failing steps, native code, and custom axioms. Use for /statechart.\"\ndisable-model-invocation: true\n---\n\n# Statechart\n\nThe chart shows how a TLA+ system moves between states or how a Lean 4 theorem is proved, in the words of the operator who must decide whether the behavior or proof is right.\n\n## Run\n\n`scripts/statechart.ts` is TypeScript, so run it with a runtime that executes TypeScript. `scripts/statechart` is a POSIX shell script that picks Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scripts/statechart.ts` with Node 22.18 to 22.x, or Node 23.6 or later.\n\nThe CLI auto-dispatches on the first positional argument.\n\n### TLA+ models\n\nWork in a scratch folder outside the repo. Write a TLA+ spec and its config. Then run:\n\n```sh\n<skill dir>/scripts/statechart SPEC.tla [--config FILE] [--view FILE] [--out DIR]\n```\n\nThe first TLA+ run installs TLC and Java with mise and needs the network. `--tactics` applies only to `.lean` files and exits 2 on `.tla` inputs.\n\n### Lean 4 proofs\n\nRun against any `.lean` file pinned to Lean `v4.34.1` (or a standalone `.lean` file with no `lean-toolchain`):\n\n```sh\n<skill dir>/scripts/statechart FILE.lean THEOREM [--view FILE] [--tactics] [--out DIR]\n```\n\n- `THEOREM` accepts a full declaration name or a unique dotted suffix in `FILE.lean`. Unsafe declarations and non-theorem definitions exit 2.\n- Pass `--out` to a scratch folder outside the repo so generated charts stay out of your checkout. Without `--out`, the output goes to `<short-theorem>-proof` beside `FILE.lean`. The folder must be new or empty.\n- `--view FILE` applies a plain-English view module to `lemmas.mmd` and `proof.mmd`.\n- `--tactics` adds raw Lean tactic lines back inside `proof.mmd` boxes for Lean authors. Without it, boxes show claims, new local assumptions, invoked lemmas, and proof outcomes, while `report.md` keeps the full hypotheses and tactic scripts.\n- `--config` applies only to TLA+ specs and exits 2 on `.lean` inputs.\n- Toolchain lookup checks `LEAN_SYSROOT`, then `lean` and `lake` on `PATH` from the package root, then a pinned `mise` `http:lean` install for `v4.34.1`. Every resolved binary must report `v4.34.1`; any other pin or binary version exits 2.\n- Interactive runs call `lake setup-file` in place, which writes the gitignored `.lake/` folder and may create `lake-manifest.json` if the package has none. Tests copy packages into temporary folders so the checkout stays clean.\n\n## TLA+ workflow\n\n### Write the spec\n\n- Write each rule that the operator agrees to as an INVARIANT. A rule can be about a screen, a result, a stored value, or a message. If the model has no variable for a rule, add the variable. Never weaken a rule to make it hold.\n- Write `Next` as a disjunction of the actions, such as `YouPressPlay \\/ YouPressStop`. If you do not, TLC names every step `Next`.\n- A state with no step out breaks `NoDeadlock`, also when it is a correct end state. When an INVARIANT or a PROPERTY already has that name, the rule is `CHECK_DEADLOCK`. Add to `Next` an action that is true only in the end states and changes nothing, such as `Done == phase \\in {\"paid\", \"failed\"} /\\ UNCHANGED vars`, and give it a label in `step()`.\n\n### Pick the TLA+ chart\n\nYou do the work that needs judgment: the words on each state and arrow, the phases and their colors, the title, and the report to the operator. Put your work in a view module, and give it with `--view`.\n\nTo show the operator's words, the view exports `state(vars)`. The value that `state()` returns picks the form:\n\n- A string gives a flat chart: `export const state = (v) => (v.paid ? \"Paid\" : \"Paying\");`\n- An array gives parent states: `export const state = (v) => v.main.split(\".\");`\n- An object gives one parallel region for each key: `export const state = (v) => ({ Playback: v.playback, Volume: v.volume });`\n\nLabel each state with what the operator can see or cares about, such as \"Paying\" or \"Lease held, write pending\". Keep variable names out of labels. In `vars`, a TLA+ sequence is an object with keys from 1, so `v.pc[1]` is `pc[1]`. A set is an array.\n\nThe view can also export `step(action, from, to)`. It gets the TLC action name and the values before and after the step, and it returns the label of the arrow. Write each step label as the operator sees it happen, such as \"you press play\" or \"the connect fails\". Do not name the code or the TLA+ action. Two actions that end the same in the chart get the same label, so that they share one arrow.\n\nWhen a step can occur only in some conditions, end its label with the condition in brackets, in the operator's words, such as `you press play [while the file loads]`. In a regions chart, the command writes the condition on the other regions on the arrow, in the words of their labels, such as `[when Offline]`. Your brackets replace it, and two arrows from one state can then look the same. So in a regions chart, do not write brackets for a condition on another region. When a value that no label shows decides where a step goes, name the result in the label, such as \"the roster read fails\".\n\nThe view can also export these:\n\n- `group(vars)` returns the name of a phase. Each chart state gets the color of its group. When the model states behind one chart state are in different groups, that state gets no color.\n- `colors` gives each group name a color class.\n- `title` is a string that the chart shows at the top.\n\nThe command calls `state()` and `group()` at most once for each model state, and `step()` at most once for each step. The chart and the report both use those answers. Make each function depend only on its arguments.\n\nThe chart does not draw a step that stays in one label. Split a label when the operator must see such a step.\n\nAim for about 20 arrows or fewer, because a busier chart is hard to read. First return coarser labels from `state()`. Give one label to values that act the same, and leave out a detail that the operator does not need, such as a call in flight whose return changes nothing. Keep each state of a bug path, and keep each mark. When a merge changes a `breaks` state to `mayBreak`, it hides where a rule breaks. Do not merge two states that break different rules, because the operator then cannot see which rule breaks where. If the chart is still too busy, return `null` from `step()` for the steps that the operator does not need, such as a reset that every state has, or a step whose arrow repeats what other arrows show. Obey these rules when you hide steps:\n\n- Keep each chart state reachable by arrows from a start state.\n- Keep at least one arrow out of each chart state that has a step out in the model.\n- Hide all the steps of an arrow, or none of them. When you hide only some, its condition gets narrower.\n- In the hand-off, say which steps the chart hides.\n\n### Read the TLA+ report\n\n- In the chart, a state that breaks a rule has the class `breaks`. When only some model states behind it break the rule, it has the class `mayBreak`. The Legend names the rules of each mark. When two rules break, it names both on one mark, so say in the hand-off which state breaks which rule. In a regions chart, a state gets a mark when each combination of region states that includes it can break a rule. When a combination can break a rule and none of its states has a mark, each state in that combination gets a mark.\n- TLC goes past a state that breaks a rule, so the chart shows the states after a bug.\n- Because TLC goes past bugs, a model with no limit on its states can run without end. Keep the constants small, or add a CONSTRAINT.\n- With a VIEW or a SYMMETRY, TLC counts states that it treats as the same as one state, and the chart draws that one state. An arrow can lead to it rather than to the state that the step reaches, and the report says so.\n- TLC checks the rules in each state past a CONSTRAINT or an ACTION_CONSTRAINT, but it does not explore that state or check it for deadlock. When TLC's shortest path for a rule ends in such a state, the chart draws that state, and the report gives that path. The chart does not draw the other states past the bound. A deadlock in such a state does not show. TLC also checks the rules after each step that an ACTION_CONSTRAINT excludes, also when it reaches the next state another way. When TLC's shortest path for a rule ends with such a step, the chart draws that step.\n- The command checks the rules with TLC on the config as written, with one worker. When a rule breaks, the command removes that rule and runs TLC again, until no rule breaks. After the first break, each run stops at 100,000 distinct states, so that a large model does not run without end. When a run reaches that bound or stops on an error, the report lists the rules that it did not check under \"Rules not checked\", and the chart does not mark them. A rule that is not checked can hold or break. To check it, remove the rules that break from the config, or make the model smaller. The bound adds a module that changes TLC's order of the variables, so for a property TLC can find a different counterexample than a run without the bound.\n- `tlc.out` is what TLC printed on the config as written. When the chart does not show the bug path of a rule that breaks, `tlc-RULE.out` is what TLC printed for the run that found it. When TLC repeats its first warning, plain TLC prints it twice, but `tlc.out` shows it once, because TLC leaves the second copy out of the output that this command reads. That happens only when Java runs with `-XX:+UseParallelGC`, since otherwise TLC's first warning is its advice to pass that flag, which it prints once.\n\n## Lean 4 workflow\n\nOne command elaborates `FILE.lean` once and writes up to four files into `--out`:\n\n- `lemmas.mmd`: Angle 1 theorem dependency flowchart (`flowchart TD`), capped at 60 nodes. By default, each lemma leads with its docstring summary (clipped on word or clause boundaries) above its short name, and the legend notes `Arrows mean uses`. Solid edges cross compiler auxiliaries only. Dotted `via def` edges cross user definitions, opaques, or inductives. Thick edges trace shortest unproven paths.\n- `proof.mmd`: Angle 2 proof tree (`flowchart TD`), written when the theorem has tactic steps and capped at 40 blocks. By default, boxes omit type and binder preambles, omit raw tactic scripts, translate standard Lean case tags (`mp`, `mpr`, `inl`, `inr`, `zero`, `succ`, `nil`, `cons`, `true`, `false`) into plain English, strip repeated parent prefixes like `mp.` from nested splits, and show claims, new local assumptions, invoked lemmas, and outcomes (`Proven`, `Unproven gap (sorry)`, `Failing step`, `Depends on unproven gap`). Pass `--tactics` to show raw tactic lines inside boxes.\n- `report.md`: Audit verdict, shortest unproven paths, full axiom list, untruncated hypotheses, goals, and tactic scripts per block, lemma statements, and Lean diagnostics scoped to the target theorem.\n- `facts.json`: Versioned JSON (`format: 1`) written by `scripts/lean/Extract.lean`.\n\n### Write a Lean `--view` for non-math readers\n\nFor an operator who is not a Lean author, lead with the plain-English `lemmas.mmd` chart and treat `proof.mmd` as an optional drill-down. Put plain-English titles, claim summaries, group names, and branch descriptions in a `--view FILE` module:\n\n- `title`: a string, or `{ lemmas?: string, proof?: string }`.\n- `lemma(info)`: returns a plain-English string, `{ label, group?, hide? }`, `null` (to hide a clean low-level plumbing lemma), or `undefined`.\n- `group(info)`: returns a plain-English subgraph title (replacing raw module names), `null`, or `undefined`.\n- `branch(info)`: returns a plain-English string or `{ label, detail? }` for a proof-tree node. `info` carries stable `id` (`\"root\"`, `\"root.0\"`, ...), `goal`, `newHyps`, `tactics`, `lemmas`, `status`, `caseTag`, `rawCaseTag`, `depth`, `isRoot`, `isLeaf`, and `times`. When `times > 1` folds branches with different goals, `info.goal` is `\"\"` and `info.newHyps` is empty.\n- `caseLabel(tag, info)`: returns a plain-English edge label for a split branch, or `undefined`.\n\nSoundness rules enforced by the compiler:\n\n- A view can never hide the target theorem, any node with `sorry`, any node with a failing step, any custom axiom, any native computation node, or any lemma that depends on an unproven gap or axiom. Attempting to hide one exits 2.\n- A view can never change trust classes or turn an unproven branch green. Status classes, red or amber shapes, thick edges, and trust badges always come from Lean facts.\n- When a view hides a clean supporting lemma, the compiler bridges transitive dependency edges across it, preserves all axioms so `checkAxioms` still agrees with `Lean.collectAxioms`, and notes the hidden count in both the chart legend and `report.md`. Say in the hand-off which supporting lemmas the view hides.\n\n### Exit codes and trust boundary\n\n- Exit `0`: closed proof resting on `propext`, `Classical.choice`, and `Quot.sound` at most.\n- Exit `1`: audit finding (`sorry`, failing step in the target theorem, open goal, unchecked native code such as `native_decide` or `Lean.ofReduceBool`, or a custom axiom).\n- Exit `2`: invalid arguments, bad `--view` export or soundness violation, unsupported Lean pin, `module`-header file, missing or ambiguous theorem, or a hard invariant failure (`checkAxioms` or `checkTree`).\n- Exit `130` or `143`: `SIGINT` or `SIGTERM` stopped the run, killed the worker process group, and wrote nothing.\n\nBecause tactic extraction elaborates package code, Lean charts explain proofs and do not replace a standalone build or axiom verification gate.\n\n## Show the chart\n\nShow `chart.mmd` (for TLA+) or `lemmas.mmd` (leading for non-math readers) and `proof.mmd` (for Lean 4) to the operator as `mermaid` code blocks. For TLA+, the chart has a budget of 500 states, counted by TLC on the config as written. Above that, the chart draws only the paths to the rules that break, and when no rule breaks, the command writes no `chart.mmd`. It still checks each rule, and the report gives the state count and each bug path. To see the whole graph, make the model smaller.\n\nRender charts with Pele. When the operator asks for an image, or a chart is too large to read as text, follow `references/render.md`. Do not use a different renderer unless the operator asks for it.\n\n## Hand off\n\nGive each chart and its Mermaid text to the operator who must decide. For TLA+, add one line for each bug: the rule, the operator's sentence for that rule, and the path as the report numbers it. Say what the model leaves out. For Lean 4, lead with the plain-English lemma chart, include `proof.mmd` as an optional drill-down, list each unproven path and exit verdict from `report.md`, and note any supporting lemmas hidden by `--view`. Give the command that makes the files again, with a new `--out` folder.\n\nWhen a TLA+ model describes code, replay each bug path against the real code, as a test or a live repro, one step for each action. If a bug does not occur, treat the model as wrong until you show that it is not.\n",
       "path": "pstack/skills/statechart/SKILL.md",
       "owner": null,
-      "lines": 82,
+      "lines": 138,
       "flags": {
         "disable-model-invocation": true
       },
       "degree": {
         "in": 2,
-        "out": 2,
-        "total": 4
+        "out": 3,
+        "total": 5
       }
     },
     {
@@ -4888,14 +4975,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 78,
+          "line": 79,
           "text": "| Settle types and module shape before code that crosses a function boundary | [`/architect`](../architect/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 132,
+          "line": 133,
           "text": "pstack has no planning skill. Cursor's Plan Mode works alongside it. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which wr...",
           "match": "slash-command",
           "mode": "always"
@@ -4912,14 +4999,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 79,
+          "line": 80,
           "text": "| Get several attempts at one brief, merged into the best one | [`/arena`](../arena/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 108,
+          "line": 109,
           "text": "- `/arena` gives every worker the same brief and merges the best parts. `/swarm` splits work into slices or a race and returns one report.",
           "match": "slash-command",
           "mode": "always"
@@ -4936,14 +5023,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 97,
+          "line": 98,
           "text": "| Turn their own working habits into a personal mode skill | [`/automate-me`](../automate-me/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 153,
+          "line": 154,
           "text": "- [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/poteto-mode`.",
           "match": "slash-command",
           "mode": "always"
@@ -4960,7 +5047,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 93,
+          "line": 94,
           "text": "| Vet a performance number before reporting or acting on it | [`/benchmark-checklist`](../benchmark-checklist/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -4977,14 +5064,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 77,
+          "line": 78,
           "text": "| Know what a small diff could break outside itself | [`/blast-radius`](../blast-radius/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 109,
+          "line": 110,
           "text": "- `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.",
           "match": "slash-command",
           "mode": "always"
@@ -5001,7 +5088,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 87,
+          "line": 88,
           "text": "| Hear the last reply again in plain words | [`/bro`](../bro/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5018,7 +5105,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 99,
+          "line": 100,
           "text": "| Stop agents from repeating the same mistakes in this repo | [`/correct`](../correct/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5042,7 +5129,7 @@
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 90,
+          "line": 91,
           "text": "| Formally verify a race, invariant, or other property that tests rarely reach | [`/create-formal-verification-skill`](../create-formal-verification-skill/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5066,7 +5153,7 @@
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 88,
+          "line": 89,
           "text": "| Give agents a scripted way to drive the app and prove behavior | [`/create-verification-skill`](../create-verification-skill/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5083,14 +5170,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 94,
+          "line": 95,
           "text": "| Run a large or cross-cutting change, or one to review after stepping away | [`/figure-it-out`](../figure-it-out/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 111,
+          "line": 112,
           "text": "- `/figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.",
           "match": "slash-command",
           "mode": "always"
@@ -5114,14 +5201,14 @@
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 71,
+          "line": 72,
           "text": "| Know how code works now, or where new code should live | [`/how`](../how/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 107,
+          "line": 108,
           "text": "- `/how` explains what the code does. `/why` explains the reasons. `/teach` runs one or both and explains the result plainly.",
           "match": "slash-command",
           "mode": "always"
@@ -5155,14 +5242,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 81,
+          "line": 82,
           "text": "| Have different models review a diff and try to break it | [`/interrogate`](../interrogate/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 109,
+          "line": 110,
           "text": "- `/interrogate` reviews the diff. `/blast-radius` looks for breakage outside the diff and proves the one fact that makes the change safe.",
           "match": "slash-command",
           "mode": "always"
@@ -5179,21 +5266,21 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 75,
+          "line": 76,
           "text": "| Catch up on what changed in this chat since their last message, in plain words and small visuals, with every item waiting on them listed and decidable from the reply alone | [`/ketchup`](../ketchup/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 76,
+          "line": 77,
           "text": "| Catch up like `/ketchup`, in a short subtitled video of slides, with the waiting calls as text under it | [`/ketchup-video`](../ketchup-video/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 110,
+          "line": 111,
           "text": "- `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.",
           "match": "slash-command",
           "mode": "always"
@@ -5210,7 +5297,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 76,
+          "line": 77,
           "text": "| Catch up like `/ketchup`, in a short subtitled video of slides, with the waiting calls as text under it | [`/ketchup-video`](../ketchup-video/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5235,7 +5322,7 @@
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 91,
+          "line": 92,
           "text": "| Bring a formal verification back in line after the code it covers changed, and learn whether a failure is drift or a bug | [`/maintain-formal-verification-skill`](../maintain-formal-verification-skill/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5252,7 +5339,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 89,
+          "line": 90,
           "text": "| Bring a verification skill and its feature map back in line with the app | [`/maintain-verification-skill`](../maintain-verification-skill/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5269,7 +5356,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 100,
+          "line": 101,
           "text": "| Build a page whose buttons wake a Grok Bot over a webhook | [`/make-bot-ui`](../make-bot-ui/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5286,7 +5373,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 84,
+          "line": 85,
           "text": "| Strip comments before review, using a reviewer that didn't write them | [`/no-comments`](../no-comments/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5303,7 +5390,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 111,
+          "line": 112,
           "text": "- `/figure-it-out` designs one rigorous run. The Autonomous run playbook drives one task to a finish condition.",
           "match": "playbook title + 'playbook'",
           "mode": "always"
@@ -5320,7 +5407,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 132,
+          "line": 133,
           "text": "pstack has no planning skill. Cursor's Plan Mode works alongside it. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which wr...",
           "match": "path",
           "mode": "always"
@@ -5337,7 +5424,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 132,
+          "line": 133,
           "text": "pstack has no planning skill. Cursor's Plan Mode works alongside it. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which wr...",
           "match": "playbook title + 'playbook'",
           "mode": "always"
@@ -5354,7 +5441,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 110,
+          "line": 111,
           "text": "- `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.",
           "match": "playbook title + 'playbook'",
           "mode": "always"
@@ -5476,56 +5563,56 @@
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 121,
+          "line": 122,
           "text": "Playbooks are step lists inside `/poteto-mode`, not skills, so they have no slash command. Inside `/poteto-mode`, describing the task picks one, and these phrases name one directly:",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 130,
+          "line": 131,
           "text": "Without `/poteto-mode`, a phrase such as \"babysit this pr\" can start Cursor's own skill for the same job instead. The Playbooks section of [`poteto-mode`](../poteto-mode/SKILL.md) lists every playbook. [Guide page 6](../../docs/guide/06-...",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 132,
+          "line": 133,
           "text": "pstack has no planning skill. Cursor's Plan Mode works alongside it. For work that spans phases or stacked PRs, asking `/poteto-mode` for a plan runs the [Multi-phase plan playbook](../poteto-mode/playbooks/multi-phase-plan.md), which wr...",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 134,
+          "line": 135,
           "text": "Principles are one-rule skills that `/poteto-mode` reads and cites in its replies. The user rarely invokes one. They steer with the names instead, as in \"apply prove it works. show me the real output.\" Typing `/principle-<name>` still lo...",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 140,
+          "line": 141,
           "text": "| The mode stopped applying after a few turns | It was started with Enter. Start it as a Custom Mode, or start each task with `/poteto-mode`. |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 144,
+          "line": 145,
           "text": "| A skill didn't load on its own | Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill. |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 153,
+          "line": 154,
           "text": "- [`/automate-me`](../automate-me/SKILL.md) drafts a personal mode skill from the user's own history, to use alongside `/poteto-mode`.",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 155,
+          "line": 156,
           "text": "- `/poteto-mode write a skill for <workflow>` runs the authoring playbook. The eval playbook tests a skill change blind.",
           "match": "slash-command",
           "mode": "always"
@@ -5542,14 +5629,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 74,
+          "line": 75,
           "text": "| Catch up on their own recent work on a topic | [`/recall`](../recall/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 110,
+          "line": 111,
           "text": "- `/recall` rebuilds context across recent chats. `/ketchup` covers only this chat since the user's last message. Resuming one specific chat or branch is the Session pickup playbook.",
           "match": "slash-command",
           "mode": "always"
@@ -5580,7 +5667,7 @@
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 149,
+          "line": 150,
           "text": "For a run that drifts, [`references/prompting.md`](references/prompting.md) has one-line steers. [Guide page 10](../../docs/guide/10-recipes-and-pitfalls.md) has more pitfalls and the recipes worth copying.",
           "match": "path",
           "mode": "always"
@@ -5597,7 +5684,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 162,
+          "line": 163,
           "text": "Lead with the answer. Give at most one example prompt in a code block, adapted from [`references/recipes.md`](references/recipes.md) when one fits, then the link to that file. Keep it short unless the user asked for the whole map.",
           "match": "path",
           "mode": "always"
@@ -5614,20 +5701,37 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 98,
+          "line": 99,
           "text": "| Turn what a finished task taught into skill edits | [`/reflect`](../reflect/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 154,
+          "line": 155,
           "text": "- [`/reflect`](../reflect/SKILL.md) after a session turns its lessons into skill edits the user approves.",
           "match": "slash-command",
           "mode": "always"
         }
       ],
       "weight": 2
+    },
+    {
+      "source": "poteto-help",
+      "target": "reframe",
+      "type": "references",
+      "mode": "always",
+      "when": null,
+      "evidence": [
+        {
+          "path": "pstack/skills/poteto-help/SKILL.md",
+          "line": 71,
+          "text": "| Learn the expert words for what they're building, including words borrowed from neighboring fields, with every cited source checked, and get their description rewritten with them | [`/reframe`](../reframe/SKILL.md) |",
+          "match": "slash-command",
+          "mode": "always"
+        }
+      ],
+      "weight": 1
     },
     {
       "source": "poteto-help",
@@ -5680,21 +5784,21 @@
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 96,
+          "line": 97,
           "text": "| Pick a model for each role and a reasoning budget | [`/setup-pstack`](../setup-pstack/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 142,
+          "line": 143,
           "text": "| A new model choice had no effect | The rule from `/setup-pstack` applies to new chats. Start one. |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 144,
+          "line": 145,
           "text": "| A skill didn't load on its own | Only `/setup-pstack` loads from the user's words. The others load when the user types them or when `/poteto-mode` runs them, and it doesn't run every skill. |",
           "match": "slash-command",
           "mode": "always"
@@ -5728,7 +5832,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 95,
+          "line": 96,
           "text": "| Keep a decision log during a run, and review it afterward | [`/show-me-your-work`](../show-me-your-work/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5745,8 +5849,8 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 92,
-          "text": "| Show a PM or designer what the user sees as a chart checked by a TLA+ model, with the shortest path to each state that breaks a rule | [`/statechart`](../statechart/SKILL.md) |",
+          "line": 93,
+          "text": "| Show a TLA+ model or a Lean 4 proof as Mermaid charts, with the shortest path to each rule break or unproven gap | [`/statechart`](../statechart/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         }
@@ -5762,14 +5866,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 80,
+          "line": 81,
           "text": "| Run parallel checks over slices, or race workers, as cloud agents | [`/swarm`](../swarm/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 108,
+          "line": 109,
           "text": "- `/arena` gives every worker the same brief and merges the best parts. `/swarm` splits work into slices or a race and returns one report.",
           "match": "slash-command",
           "mode": "always"
@@ -5786,7 +5890,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 82,
+          "line": 83,
           "text": "| Fix a bug test-first when a cheap local test exists | [`/tdd`](../tdd/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5810,14 +5914,14 @@
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 73,
+          "line": 74,
           "text": "| Understand a change or subsystem, explained plainly | [`/teach`](../teach/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 107,
+          "line": 108,
           "text": "- `/how` explains what the code does. `/why` explains the reasons. `/teach` runs one or both and explains the result plainly.",
           "match": "slash-command",
           "mode": "always"
@@ -5834,7 +5938,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 86,
+          "line": 87,
           "text": "| Write docs, an RFC, a README, a PR description, or a commit message to a standard | [`/technical-writing`](../technical-writing/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5851,7 +5955,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 83,
+          "line": 84,
           "text": "| Apply TypeScript rules to `.ts` or `.tsx` work | [`/typescript-best-practices`](../typescript-best-practices/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5868,7 +5972,7 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 85,
+          "line": 86,
           "text": "| Clean AI tells out of prose | [`/unslop`](../unslop/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
@@ -5885,14 +5989,14 @@
       "evidence": [
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 72,
+          "line": 73,
           "text": "| Know why code is shaped this way, or where a number came from | [`/why`](../why/SKILL.md) |",
           "match": "slash-command",
           "mode": "always"
         },
         {
           "path": "pstack/skills/poteto-help/SKILL.md",
-          "line": 107,
+          "line": 108,
           "text": "- `/how` explains what the code does. `/why` explains the reasons. `/teach` runs one or both and explains the result plainly.",
           "match": "slash-command",
           "mode": "always"
@@ -8200,7 +8304,7 @@
       "evidence": [
         {
           "path": "pstack/skills/statechart/scripts/statechart.ts",
-          "line": 119,
+          "line": 187,
           "text": "[...runtime, path.join(import.meta.dirname, \"janitor.ts\"), String(worker.pid), stage, tmp],",
           "match": "path",
           "mode": "always"
@@ -8227,7 +8331,7 @@
     },
     {
       "source": "script:statechart/statechart.ts",
-      "target": "script:statechart/run.ts",
+      "target": "script:statechart/lean/",
       "type": "imports",
       "mode": "always",
       "when": null,
@@ -8235,6 +8339,23 @@
         {
           "path": "pstack/skills/statechart/scripts/statechart.ts",
           "line": 8,
+          "text": "import { shortName } from \"./lean/ir.ts\";",
+          "match": "path",
+          "mode": "always"
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "source": "script:statechart/statechart.ts",
+      "target": "script:statechart/run.ts",
+      "type": "imports",
+      "mode": "always",
+      "when": null,
+      "evidence": [
+        {
+          "path": "pstack/skills/statechart/scripts/statechart.ts",
+          "line": 9,
           "text": "import { messageOf } from \"./run.ts\";",
           "match": "path",
           "mode": "always"
@@ -8251,8 +8372,8 @@
       "evidence": [
         {
           "path": "pstack/skills/statechart/scripts/statechart.ts",
-          "line": 105,
-          "text": "path.join(import.meta.dirname, \"worker.ts\"),",
+          "line": 178,
+          "text": "[...runtime, path.join(import.meta.dirname, \"worker.ts\"), ...workerArgs],",
           "match": "path",
           "mode": "always"
         }
@@ -8267,6 +8388,13 @@
       "when": null,
       "evidence": [
         {
+          "path": "pstack/skills/statechart/scripts/test/lean-render.test.ts",
+          "line": 23,
+          "text": "const guide = fs.readFileSync(path.join(here, \"../../references/render.md\"), \"utf8\");",
+          "match": "path",
+          "mode": "always"
+        },
+        {
           "path": "pstack/skills/statechart/scripts/test/render.test.ts",
           "line": 21,
           "text": "const guide = fs.readFileSync(path.join(here, \"../../references/render.md\"), \"utf8\");",
@@ -8274,7 +8402,7 @@
           "mode": "always"
         }
       ],
-      "weight": 1
+      "weight": 2
     },
     {
       "source": "script:statechart/test/",
@@ -8525,6 +8653,247 @@
     },
     {
       "source": "script:statechart/test/",
+      "target": "script:statechart/lean/",
+      "type": "imports",
+      "mode": "always",
+      "when": null,
+      "evidence": [
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-attribute.test.ts",
+          "line": 4,
+          "text": "import type { Event, Goal, Script, Step } from \"../lean/ir.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-attribute.test.ts",
+          "line": 5,
+          "text": "import { attribute } from \"../lean/passes/attribute.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-attribute.test.ts",
+          "line": 6,
+          "text": "import { checkTree } from \"../lean/passes/check.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-cli.test.ts",
+          "line": 10,
+          "text": "import { extractFacts } from \"../lean/run.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 3,
+          "text": "import { parseFacts } from \"../lean/frontends/facts.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 4,
+          "text": "import { type Decl, type Facts, FORMAT_VERSION, type Outside, SUPPORTED_LEAN } from \"../lean/ir.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 5,
+          "text": "import { budgetLemmas } from \"../lean/passes/budget.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 6,
+          "text": "import { checkAxioms } from \"../lean/passes/check.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 7,
+          "text": "import { contract } from \"../lean/passes/contract.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 8,
+          "text": "import { reduceLemmas } from \"../lean/passes/reduce.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 9,
+          "text": "import { analyzeTrust } from \"../lean/passes/trust.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 10,
+          "text": "import { compileLean } from \"../lean/pipeline.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-deps.test.ts",
+          "line": 11,
+          "text": "import { assertSupportedLean, miseLeanTool, parseLeanToolchain } from \"../lean/toolchain.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-live.test.ts",
+          "line": 8,
+          "text": "import { compileLean } from \"../lean/pipeline.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-live.test.ts",
+          "line": 9,
+          "text": "import { extractFacts, extractFactsBatch } from \"../lean/run.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-render.test.ts",
+          "line": 10,
+          "text": "import { encodeText, renderFlow } from \"../lean/backends/mermaid.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-render.test.ts",
+          "line": 11,
+          "text": "import type { Flow, FlowShape } from \"../lean/ir.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 3,
+          "text": "import { buildProofChart } from \"../lean/backends/proof-chart.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 4,
+          "text": "import { renderFlow } from \"../lean/backends/mermaid.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 14,
+          "text": "} from \"../lean/ir.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 15,
+          "text": "import { attribute } from \"../lean/passes/attribute.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 16,
+          "text": "import { buildBlocks } from \"../lean/passes/blocks.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 17,
+          "text": "import { budgetBlocks } from \"../lean/passes/budget.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 18,
+          "text": "import { checkTree } from \"../lean/passes/check.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 19,
+          "text": "import { contract } from \"../lean/passes/contract.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 20,
+          "text": "import { foldSiblings } from \"../lean/passes/fold.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 21,
+          "text": "import { inlineBlocks } from \"../lean/passes/inline.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 22,
+          "text": "import { markBlocks } from \"../lean/passes/mark.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 23,
+          "text": "import { analyzeTrust } from \"../lean/passes/trust.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-steps.test.ts",
+          "line": 24,
+          "text": "import { compileLean } from \"../lean/pipeline.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-view.test.ts",
+          "line": 4,
+          "text": "import { checkLeanView } from \"../lean/frontends/view.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-view.test.ts",
+          "line": 14,
+          "text": "} from \"../lean/ir.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-view.test.ts",
+          "line": 15,
+          "text": "import { compileLean } from \"../lean/pipeline.ts\";",
+          "match": "path",
+          "mode": "always"
+        }
+      ],
+      "weight": 33
+    },
+    {
+      "source": "script:statechart/test/",
       "target": "script:statechart/passes/",
       "type": "imports",
       "mode": "always",
@@ -8729,6 +9098,20 @@
           "mode": "always"
         },
         {
+          "path": "pstack/skills/statechart/scripts/test/lean-cli.test.ts",
+          "line": 14,
+          "text": "const entryTs = path.join(here, \"../statechart.ts\");",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/test/lean-live.test.ts",
+          "line": 13,
+          "text": "const entryTs = path.join(here, \"../statechart.ts\");",
+          "match": "path",
+          "mode": "always"
+        },
+        {
           "path": "pstack/skills/statechart/scripts/test/tlc-out.test.ts",
           "line": 44,
           "text": "path.join(here, \"../statechart.ts\"),",
@@ -8743,7 +9126,7 @@
           "mode": "always"
         }
       ],
-      "weight": 14
+      "weight": 16
     },
     {
       "source": "script:statechart/worker.ts",
@@ -8764,7 +9147,7 @@
     },
     {
       "source": "script:statechart/worker.ts",
-      "target": "script:statechart/pipeline.ts",
+      "target": "script:statechart/lean/",
       "type": "imports",
       "mode": "always",
       "when": null,
@@ -8772,6 +9155,37 @@
         {
           "path": "pstack/skills/statechart/scripts/worker.ts",
           "line": 7,
+          "text": "import { checkLeanView } from \"./lean/frontends/view.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/worker.ts",
+          "line": 8,
+          "text": "import { compileLean } from \"./lean/pipeline.ts\";",
+          "match": "path",
+          "mode": "always"
+        },
+        {
+          "path": "pstack/skills/statechart/scripts/worker.ts",
+          "line": 9,
+          "text": "import { extractFacts } from \"./lean/run.ts\";",
+          "match": "path",
+          "mode": "always"
+        }
+      ],
+      "weight": 3
+    },
+    {
+      "source": "script:statechart/worker.ts",
+      "target": "script:statechart/pipeline.ts",
+      "type": "imports",
+      "mode": "always",
+      "when": null,
+      "evidence": [
+        {
+          "path": "pstack/skills/statechart/scripts/worker.ts",
+          "line": 10,
           "text": "import { compile } from \"./pipeline.ts\";",
           "match": "path",
           "mode": "always"
@@ -8788,7 +9202,7 @@
       "evidence": [
         {
           "path": "pstack/skills/statechart/scripts/worker.ts",
-          "line": 8,
+          "line": 11,
           "text": "import { check, messageOf } from \"./run.ts\";",
           "match": "path",
           "mode": "always"
@@ -9247,15 +9661,32 @@
       "target": "ref:statechart/references/render.md",
       "type": "references",
       "mode": "conditional",
-      "when": "When the user asks for an image",
+      "when": "When the operator asks for an image",
       "evidence": [
         {
           "path": "pstack/skills/statechart/SKILL.md",
-          "line": 76,
-          "text": "Render charts with Pele. When the user asks for an image, or a chart is too large to read as text, follow `references/render.md`. Do not use a different renderer unless the user asks for it.",
+          "line": 132,
+          "text": "Render charts with Pele. When the operator asks for an image, or a chart is too large to read as text, follow `references/render.md`. Do not use a different renderer unless the operator asks for it.",
           "match": "path",
           "mode": "conditional",
-          "when": "When the user asks for an image"
+          "when": "When the operator asks for an image"
+        }
+      ],
+      "weight": 1
+    },
+    {
+      "source": "statechart",
+      "target": "script:statechart/lean/",
+      "type": "runs",
+      "mode": "always",
+      "when": null,
+      "evidence": [
+        {
+          "path": "pstack/skills/statechart/SKILL.md",
+          "line": 101,
+          "text": "- `facts.json`: Versioned JSON (`format: 1`) written by `scripts/lean/Extract.lean`.",
+          "match": "path",
+          "mode": "always"
         }
       ],
       "weight": 1
@@ -9269,8 +9700,8 @@
       "evidence": [
         {
           "path": "pstack/skills/statechart/SKILL.md",
-          "line": 19,
-          "text": "`scripts/statechart.ts` is TypeScript, so run it with a runtime that can execute TypeScript. `scripts/statechart` is a POSIX shell script that picks one. On native Windows, run `node --disable-warning=ExperimentalWarning <skill dir>/scri...",
+          "line": 13,
+          "text": "`scripts/statechart.ts` is TypeScript, so run it with a runtime that executes TypeScript. `scripts/statechart` is a POSIX shell script that picks Node 22.18 to 22.x, Node 23.6 or later, Bun 1.1.5 or later, or Deno 2.0 or later. On native...",
           "match": "path",
           "mode": "always"
         }

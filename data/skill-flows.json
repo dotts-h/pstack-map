@@ -784,17 +784,17 @@
     {
      "n": 5,
      "caption": "Playbooks and principles",
-     "line": 119
+     "line": 120
     },
     {
      "n": 6,
      "caption": "Fix a run that went wrong",
-     "line": 136
+     "line": 137
     },
     {
      "n": 7,
      "caption": "Make pstack my own",
-     "line": 151
+     "line": 152
     }
    ],
    "inputs": [
@@ -811,7 +811,7 @@
     {
      "kind": "file",
      "name": "references/recipes.md",
-     "line": 162
+     "line": 163
     }
    ],
    "branches": [
@@ -844,7 +844,7 @@
      "yes": "read its frontmatter and route by its description",
      "no": "carry on",
      "skip": [],
-     "line": 103,
+     "line": 104,
      "text": "If a skill directory next to this one is missing from the table, read its frontmatter and route by its description. The `principle-*` directories are covered under principles below.",
      "default": "no"
     }
@@ -1000,6 +1000,34 @@
    "inputs": [],
    "branches": []
   },
+  "reframe": {
+   "file": "skills/reframe/SKILL.md",
+   "stepSource": "top-level numbered list",
+   "steps": [
+    {
+     "n": 1,
+     "caption": "Give 8 to 12 terms, ranked by how much each would change…",
+     "line": 11
+    },
+    {
+     "n": 2,
+     "caption": "Pick 2 or 3 neighboring fields that solved the same shape of…",
+     "line": 12
+    },
+    {
+     "n": 3,
+     "caption": "Name what they didn't mention but should care about",
+     "line": 13
+    },
+    {
+     "n": 4,
+     "caption": "Rewrite their description with the new words",
+     "line": 14
+    }
+   ],
+   "inputs": [],
+   "branches": []
+  },
   "setup-pstack": {
    "file": "skills/setup-pstack/SKILL.md",
    "stepSource": "no ordered steps in the file",
@@ -1116,63 +1144,74 @@
     },
     {
      "n": 2,
-     "caption": "Write the spec",
-     "line": 23
+     "caption": "TLA+ workflow",
+     "line": 43
     },
     {
      "n": 3,
-     "caption": "Pick the chart",
-     "line": 29
+     "caption": "Lean 4 workflow",
+     "line": 94
     },
     {
      "n": 4,
-     "caption": "Read the report",
-     "line": 62
+     "caption": "Show the chart",
+     "line": 128
     },
     {
      "n": 5,
-     "caption": "Show the chart",
-     "line": 72
-    },
-    {
-     "n": 6,
      "caption": "Hand off",
-     "line": 78
+     "line": 134
     }
    ],
    "inputs": [
     {
      "kind": "file",
      "name": "scripts/statechart.ts",
-     "line": 19
+     "line": 13
+    },
+    {
+     "kind": "file",
+     "name": "scripts/lean/Extract.lean",
+     "line": 101
     },
     {
      "kind": "file",
      "name": "references/render.md",
-     "line": 76
+     "line": 132
     }
    ],
    "branches": [
     {
-     "ask": 2,
+     "ask": 1,
      "kind": "when",
      "q": "Can a step occur only in some conditions?",
-     "yes": "end its label with the condition in brackets, in the reader's words, such as you press pla",
+     "yes": "end its label with the condition in brackets, in the operator's words, such as you press p",
      "no": "carry on",
      "skip": [],
-     "line": 43,
-     "text": "When a step can occur only in some conditions, end its label with the condition in brackets, in the reader's words, such as `you press play [while the file loads]`. In a regions chart, the command writes the condition on the other regions on the arrow, in the words of their labels, such as `[when Offline]`. Your brackets replace it, and two arrows from one state can then look the same. So in a regions chart, do not write brackets for a condition on another region. When a value that no label shows decides where a step goes, name the result in the label, such as \"the roster read fails\".",
+     "line": 65,
+     "text": "When a step can occur only in some conditions, end its label with the condition in brackets, in the operator's words, such as `you press play [while the file loads]`. In a regions chart, the command writes the condition on the other regions on the arrow, in the words of their labels, such as `[when Offline]`. Your brackets replace it, and two arrows from one state can then look the same. So in a regions chart, do not write brackets for a condition on another region. When a value that no label shows decides where a step goes, name the result in the label, such as \"the roster read fails\".",
      "default": "no"
     },
     {
-     "ask": 5,
+     "ask": 2,
      "kind": "when",
-     "q": "Does the model describe code?",
+     "q": "Does a view hide a clean supporting lemma?",
+     "yes": "the compiler bridges transitive dependency edges across it, preserves all axioms so checkA",
+     "no": "carry on",
+     "skip": [],
+     "line": 117,
+     "text": "- When a view hides a clean supporting lemma, the compiler bridges transitive dependency edges across it, preserves all axioms so `checkAxioms` still agrees with `Lean.collectAxioms`, and notes the hidden count in both the chart legend and `report.md`. Say in the hand-off which supporting lemmas the view hides.",
+     "default": "no"
+    },
+    {
+     "ask": 4,
+     "kind": "when",
+     "q": "A TLA+ model describes code?",
      "yes": "replay each bug path against the real code, as a test or a live repro, one step for each a",
      "no": "carry on",
      "skip": [],
-     "line": 82,
-     "text": "When the model describes code, replay each bug path against the real code, as a test or a live repro, one step for each action. If a bug does not occur, think that the model is wrong until you show that it is not.",
+     "line": 138,
+     "text": "When a TLA+ model describes code, replay each bug path against the real code, as a test or a live repro, one step for each action. If a bug does not occur, treat the model as wrong until you show that it is not.",
      "default": "no"
     }
    ]
